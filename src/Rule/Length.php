@@ -23,8 +23,8 @@ use Yiisoft\Validator\WhenInterface;
  *
  * @see LengthHandler
  *
- * @psalm-import-type SkipOnEmptyValue from SkipOnEmptyInterface
- * @psalm-import-type WhenType from WhenInterface
+ * @phpstan-import-type SkipOnEmptyValue from SkipOnEmptyInterface
+ * @phpstan-import-type WhenType from WhenInterface
  */
 #[Attribute(Attribute::TARGET_PROPERTY | Attribute::IS_REPEATABLE)]
 final class Length implements
@@ -82,8 +82,8 @@ final class Length implements
      * @param Closure|null $when A callable to define a condition for applying the rule.
      * See {@see WhenInterface}.
      *
-     * @psalm-param SkipOnEmptyValue $skipOnEmpty
-     * @psalm-param WhenType $when
+     * @param SkipOnEmptyValue $skipOnEmpty
+     * @param WhenType $when
      */
     public function __construct(
         ?int $exactly = null,

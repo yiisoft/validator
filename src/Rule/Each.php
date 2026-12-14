@@ -57,10 +57,10 @@ use Yiisoft\Validator\WhenInterface;
  *
  * @see EachHandler Corresponding handler performing the actual validation.
  *
- * @psalm-import-type SkipOnEmptyValue from SkipOnEmptyInterface
- * @psalm-import-type RawRules from ValidatorInterface
- * @psalm-import-type NormalizedRulesMap from RulesNormalizer
- * @psalm-import-type WhenType from WhenInterface
+ * @phpstan-import-type SkipOnEmptyValue from SkipOnEmptyInterface
+ * @phpstan-import-type RawRules from ValidatorInterface
+ * @phpstan-import-type NormalizedRulesMap from RulesNormalizer
+ * @phpstan-import-type WhenType from WhenInterface
  */
 #[Attribute(Attribute::TARGET_CLASS | Attribute::TARGET_PROPERTY | Attribute::IS_REPEATABLE)]
 final class Each implements
@@ -81,17 +81,13 @@ final class Each implements
     public const PARAMETER_EACH_KEY = 'yii-validator-current-each-key';
 
     /**
-     * @var array Normalized rules to apply for each element of the validated iterable.
-     *
-     * @psalm-var NormalizedRulesMap
+     * @var NormalizedRulesMap Normalized rules to apply for each element of the validated iterable.
      */
     private array $rules;
 
     /**
-     * @param callable|iterable|object|string $rules Rules to apply for each element of the validated iterable.
-     * They will be normalized using {@see RulesNormalizer}.
-     *
-     * @psalm-param RawRules $rules
+     * @param RawRules $rules Rules to apply for each element of the validated iterable. They will be normalized
+     * using {@see RulesNormalizer}.
      *
      * @param string $incorrectInputMessage Error message used when validation fails because the validated value is not
      * an iterable.
@@ -107,16 +103,13 @@ final class Each implements
      *
      * - `{property}`: the translated label of the property being validated.
      * - `{type}`: the type of the iterable key being validated.
-     * @param bool|callable|null $skipOnEmpty Whether to skip this `Each` rule with all defined {@see $rules} if the
+     * @param SkipOnEmptyValue $skipOnEmpty Whether to skip this `Each` rule with all defined {@see $rules} if the
      * validated value is empty / not passed. See {@see SkipOnEmptyInterface}.
      * @param bool $skipOnError Whether to skip this `Each` rule with all defined {@see $rules} if any of the previous
      * rules gave an error. See {@see SkipOnErrorInterface}.
-     * @param Closure|null $when A callable to define a condition for applying this `Each` rule with all defined
+     * @param WhenType $when A callable to define a condition for applying this `Each` rule with all defined
      * {@see $rules}. See {@see WhenInterface}.
      * @param bool $stopOnError Whether to stop applying rules when an error occurred. Defaults to `false`.
-     *
-     * @psalm-param SkipOnEmptyValue $skipOnEmpty
-     * @psalm-param WhenType $when
      */
     public function __construct(
         callable|iterable|object|string $rules = [],
@@ -147,9 +140,7 @@ final class Each implements
     /**
      * Gets a set of rules that needs to be applied to each element of the validated iterable.
      *
-     * @return array A set of rules.
-     *
-     * @psalm-return NormalizedRulesMap
+     * @return NormalizedRulesMap A set of rules.
      *
      * @see $rules
      */

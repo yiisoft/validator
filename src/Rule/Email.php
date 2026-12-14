@@ -23,8 +23,8 @@ use function function_exists;
  *
  * @see EmailHandler
  *
- * @psalm-import-type SkipOnEmptyValue from SkipOnEmptyInterface
- * @psalm-import-type WhenType from WhenInterface
+ * @phpstan-import-type SkipOnEmptyValue from SkipOnEmptyInterface
+ * @phpstan-import-type WhenType from WhenInterface
  */
 #[Attribute(Attribute::TARGET_PROPERTY | Attribute::IS_REPEATABLE)]
 final class Email implements DumpedRuleInterface, SkipOnErrorInterface, WhenInterface, SkipOnEmptyInterface
@@ -34,20 +34,17 @@ final class Email implements DumpedRuleInterface, SkipOnErrorInterface, WhenInte
     use WhenTrait;
 
     /**
-     * @var string The regular expression used to validate the value. See
+     * @var non-empty-string The regular expression used to validate the value. See
      * {@link https://www.regular-expressions.info/email.html}.
-     * @psalm-var non-empty-string
      */
     private string $pattern;
     /**
-     * @var string The regular expression used to validate email addresses with the name part. This property is used
-     * only when {@see $allowName} is `true`.
-     * @psalm-var non-empty-string
+     * @var non-empty-string The regular expression used to validate email addresses with the name part. This property
+     * is used only when {@see $allowName} is `true`.
      */
     private string $fullPattern;
     /**
-     * @var string The regular expression used to validate complex emails when {@see $enableIdn} is `true`.
-     * @psalm-var non-empty-string
+     * @var non-empty-string The regular expression used to validate complex emails when {@see $enableIdn} is `true`.
      */
     private string $idnEmailPattern;
 
@@ -77,12 +74,9 @@ final class Email implements DumpedRuleInterface, SkipOnErrorInterface, WhenInte
      *
      * - `{property}`: the translated label of the property being validated.
      * - `{value}`: the value of the property being validated.
-     * @param bool|callable|null $skipOnEmpty Whether to skip this rule if the value validated is empty. See {@see SkipOnEmptyInterface}.
+     * @param SkipOnEmptyValue $skipOnEmpty Whether to skip this rule if the value validated is empty. See {@see SkipOnEmptyInterface}.
      * @param bool $skipOnError Whether to skip this rule if any of the previous rules gave an error. See {@see SkipOnErrorInterface}.
-     * @param Closure|null $when A callable to define a condition for applying the rule. See {@see WhenInterface}.
-     *
-     * @psalm-param SkipOnEmptyValue $skipOnEmpty
-     * @psalm-param WhenType $when
+     * @param WhenType $when A callable to define a condition for applying the rule. See {@see WhenInterface}.
      *
      * @throws RuntimeException If there was an attempt to enable IDN ({@see $enableIdn}), but "intl" PHP extension is
      * not installed or not enabled.
@@ -136,8 +130,7 @@ final class Email implements DumpedRuleInterface, SkipOnErrorInterface, WhenInte
     /**
      * Get the regular expression used to validate the value.
      *
-     * @return string The regular expression.
-     * @psalm-return non-empty-string
+     * @return non-empty-string The regular expression.
      *
      * @see $pattern
      */
@@ -149,8 +142,7 @@ final class Email implements DumpedRuleInterface, SkipOnErrorInterface, WhenInte
     /**
      * Get the regular expression used to validate email addresses with the name part.
      *
-     * @return string The regular expression.
-     * @psalm-return non-empty-string
+     * @return non-empty-string The regular expression.
      *
      * @see $fullPattern
      */
@@ -162,8 +154,7 @@ final class Email implements DumpedRuleInterface, SkipOnErrorInterface, WhenInte
     /**
      * Get the regular expression used to validate complex emails when {@see $enableIdn} is `true`.
      *
-     * @return string The regular expression.
-     * @psalm-return non-empty-string
+     * @return non-empty-string The regular expression.
      *
      * @see $idnEmailPattern
      */

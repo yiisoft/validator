@@ -7,14 +7,14 @@ namespace Yiisoft\Validator;
 /**
  * Provides data validation rules.
  *
- * @psalm-import-type RawRulesMap from ValidatorInterface
+ * @phpstan-import-type RawRulesMap from ValidatorInterface
  */
 interface RulesProviderInterface
 {
     /**
      * @return iterable A set of validation rules.
      *
-     * @psalm-return RawRulesMap
+     * @return RawRulesMap
      */
     public function getRules(): iterable;
 }

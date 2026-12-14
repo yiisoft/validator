@@ -15,7 +15,7 @@ final class ArrayPropertyTranslator implements PropertyTranslatorInterface
      * @param array $translations Translations array where each key is a property name and the corresponding value is
      * a translation.
      *
-     * @psalm-param array<string,string> $translations
+     * @param array<string,string> $translations
      */
     public function __construct(
         private array $translations,

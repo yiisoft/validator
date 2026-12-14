@@ -16,8 +16,8 @@ use Yiisoft\Validator\Rule\Trait\SkipOnEmptyTrait;
  * The package ships with {@see SkipOnEmptyTrait} which already implements that interface. All you have to do is include
  * it in the rule class along with the interface.
  *
- * @psalm-type SkipOnEmptyCallable = callable(mixed $value, bool $isPropertyMissing): bool
- * @psalm-type SkipOnEmptyValue = SkipOnEmptyCallable|bool|null
+ * @phpstan-type SkipOnEmptyCallable = callable(mixed $value, bool $isPropertyMissing): bool
+ * @phpstan-type SkipOnEmptyValue = SkipOnEmptyCallable|bool|null
  */
 interface SkipOnEmptyInterface
 {
@@ -28,7 +28,7 @@ interface SkipOnEmptyInterface
      *
      * @return $this The new instance of a rule with a changed value.
      *
-     * @psalm-param SkipOnEmptyValue $value
+     * @param SkipOnEmptyValue $value
      */
     public function skipOnEmpty(bool|callable|null $value): static;
 
@@ -75,7 +75,7 @@ interface SkipOnEmptyInterface
      * }
      * ```
      *
-     * @psalm-return SkipOnEmptyValue
+     * @return SkipOnEmptyValue
      */
     public function getSkipOnEmpty(): bool|callable|null;
 }

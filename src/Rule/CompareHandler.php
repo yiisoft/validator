@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Yiisoft\Validator\Rule;
 
 use DateTimeInterface;
+use InvalidArgumentException;
 use Stringable;
 use Yiisoft\Strings\StringHelper;
 use Yiisoft\Validator\Exception\UnexpectedRuleException;
@@ -29,6 +30,8 @@ use const PHP_FLOAT_EPSILON;
  * @see LessThanOrEqual
  * @see Compare
  * @see NotEqual
+ *
+ * @phpstan-import-type CompareOperator from AbstractCompare
  */
 final class CompareHandler implements RuleHandlerInterface
 {
@@ -85,10 +88,8 @@ final class CompareHandler implements RuleHandlerInterface
     /**
      * Checks whether the validated value has correct type depending on selected {@see AbstractCompare::$type}.
      *
-     * @param string $type The type of the values being compared ({@see AbstractCompare::$type}).
-     *
-     * @psalm-param CompareType::ORIGINAL | CompareType::STRING | CompareType::NUMBER $type
-     *
+     * @param CompareType::ORIGINAL | CompareType::STRING | CompareType::NUMBER $type The type of the values being
+     * compared ({@see AbstractCompare::$type}).
      * @param mixed $value The validated value.
      *
      * @return bool `true` if value is correct and `false` otherwise.
@@ -103,6 +104,8 @@ final class CompareHandler implements RuleHandlerInterface
      * and {@see CompareType::STRING}.
      *
      * @param mixed $value The Validated value.
+     *
+     * @phpstan-assert-if-true null|scalar|Stringable|DateTimeInterface $value
      *
      * @return bool `true` if value is allowed and `false` otherwise.
      */
@@ -141,11 +144,9 @@ final class CompareHandler implements RuleHandlerInterface
     /**
      * Compares two values according to the specified type and operator.
      *
-     * @param string $operator The comparison operator. One of `==`, `===`, `!=`, `!==`, `>`, `>=`, `<`, `<=`.
-     * @param string $type The type of the values being compared ({@see AbstractCompare::$type}).
-     *
-     * @psalm-param CompareType::ORIGINAL | CompareType::STRING | CompareType::NUMBER $type
-     *
+     * @param CompareType::ORIGINAL | CompareType::STRING | CompareType::NUMBER $type The type of the values being
+     * compared ({@see AbstractCompare::$type}).
+     * @param CompareOperator $operator The comparison operator. One of `==`, `===`, `!=`, `!==`, `>`, `>=`, `<`, `<=`.
      * @param mixed $value The validated value.
      * @param mixed $targetValue "Target" value set in rule options.
      *
@@ -182,7 +183,7 @@ final class CompareHandler implements RuleHandlerInterface
      *
      * @param string $type The type of the values being compared ({@see AbstractCompare::$type}).
      *
-     * @psalm-param CompareType::ORIGINAL | CompareType::STRING | CompareType::NUMBER $type
+     * @param CompareType::ORIGINAL | CompareType::STRING | CompareType::NUMBER $type
      *
      * @param mixed $value The validated value.
      * @param mixed $targetValue "Target" value set in rule options.
@@ -231,7 +232,7 @@ final class CompareHandler implements RuleHandlerInterface
      *
      * @param string $type The type of the values being compared ({@see AbstractCompare::$type}).
      *
-     * @psalm-param CompareType::ORIGINAL | CompareType::STRING | CompareType::NUMBER $type
+     * @param CompareType::ORIGINAL | CompareType::STRING | CompareType::NUMBER $type
      *
      * @param mixed $value One of the compared values. Both validated and target value can be used.
      *
@@ -250,12 +251,20 @@ final class CompareHandler implements RuleHandlerInterface
      * Normalizes number that might be stored in a different type to float number.
      *
      * @param mixed $number Raw number. Can be within an object implementing {@see Stringable} /
-     * {@see DateTimeInterface} or other primitive type, such as `int`, `float`, `string`.
+     * {@see DateTimeInterface} or other primitive type, such as `int`, `float`, `string`. Any other value is rejected
+     * with {@see InvalidArgumentException}.
      *
      * @return float Float number ready for comparison.
      */
     private function normalizeNumber(mixed $number): float
     {
+        if (!$this->isValueAllowedForTypeCasting($number)) {
+            throw new InvalidArgumentException(
+                'Only `null`, scalar, Stringable and DateTimeInterface values are allowed for normalization to a'
+                . ' number, "' . get_debug_type($number) . '" given.',
+            );
+        }
+
         if ($number instanceof Stringable) {
             $number = (string) $number;
         } elseif ($number instanceof DateTimeInterface) {
@@ -269,12 +278,19 @@ final class CompareHandler implements RuleHandlerInterface
      * Normalizes string that might be stored in a different type to simple string.
      *
      * @param mixed $string Raw string. Can be within an object implementing {@see DateTimeInterface} or other primitive
-     * type, such as `int`, `float`, `string`.
+     * type, such as `int`, `float`, `string`. Any other value is rejected with {@see InvalidArgumentException}.
      *
      * @return string String ready for comparison.
      */
     private function normalizeString(mixed $string): string
     {
+        if (!$this->isValueAllowedForTypeCasting($string)) {
+            throw new InvalidArgumentException(
+                'Only `null`, scalar, Stringable and DateTimeInterface values are allowed for normalization to a'
+                . ' string, "' . get_debug_type($string) . '" given.',
+            );
+        }
+
         if ($string instanceof DateTimeInterface) {
             $string = $string->format('U');
         }

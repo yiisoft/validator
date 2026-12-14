@@ -78,7 +78,7 @@ final class UniqueIterableHandler implements RuleHandlerInterface
     }
 
     /**
-     * @psalm-assert string|int|float|bool|Stringable|DateTimeInterface $value
+     * @phpstan-assert string|int|float|bool|Stringable|DateTimeInterface $value
      */
     private function isValueAllowedForItem(mixed $value): bool
     {

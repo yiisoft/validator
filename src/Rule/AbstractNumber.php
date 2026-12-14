@@ -23,8 +23,8 @@ use Yiisoft\Validator\WhenInterface;
  *
  * @see NumberHandler
  *
- * @psalm-import-type SkipOnEmptyValue from SkipOnEmptyInterface
- * @psalm-import-type WhenType from WhenInterface
+ * @phpstan-import-type SkipOnEmptyValue from SkipOnEmptyInterface
+ * @phpstan-import-type WhenType from WhenInterface
  */
 abstract class AbstractNumber implements
     DumpedRuleInterface,
@@ -39,7 +39,6 @@ abstract class AbstractNumber implements
     /**
      * A default for {@see $incorrectInputMessage}.
      *
-     * @psalm-suppress MissingClassConstType
      */
     protected const DEFAULT_INCORRECT_INPUT_MESSAGE = 'The allowed types for {property} are integer, float and '
         . 'string. {type} given.';
@@ -47,20 +46,17 @@ abstract class AbstractNumber implements
     /**
      * A default for {@see $lessThanMinMessage}.
      *
-     * @psalm-suppress MissingClassConstType
      */
     protected const DEFAULT_LESS_THAN_MIN_MESSAGE = '{Property} must be no less than {min}.';
 
     /**
      * A default for {@see $greaterThanMaxMessage}.
      *
-     * @psalm-suppress MissingClassConstType
      */
     protected const DEFAULT_GREATER_THAN_MAX_MESSAGE = '{Property} must be no greater than {max}.';
 
     /**
-     * @var string The regular expression for matching numbers.
-     * @psalm-var non-empty-string
+     * @var non-empty-string The regular expression for matching numbers.
      */
     private string $pattern;
 
@@ -96,14 +92,11 @@ abstract class AbstractNumber implements
      * - `{max}`: maximum value.
      * - `{value}`: actual value.
      * @param string $pattern The regular expression for matching numbers.
-     * @param bool|callable|null $skipOnEmpty Whether to skip this rule if the value validated is empty. See
+     * @param SkipOnEmptyValue $skipOnEmpty Whether to skip this rule if the value validated is empty. See
      * {@see SkipOnEmptyInterface}.
      * @param bool $skipOnError Whether to skip this rule if any of the previous rules gave an error. See
      * {@see SkipOnErrorInterface}.
-     * @param Closure|null $when A callable to define a condition for applying the rule. See {@see WhenInterface}.
-     *
-     * @psalm-param SkipOnEmptyValue $skipOnEmpty
-     * @psalm-param WhenType $when
+     * @param WhenType $when A callable to define a condition for applying the rule. See {@see WhenInterface}.
      */
     public function __construct(
         private float|int|null $min,
@@ -205,8 +198,7 @@ abstract class AbstractNumber implements
     /**
      * The regular expression for matching numbers.
      *
-     * @return string The regular expression.
-     * @psalm-return non-empty-string
+     * @return non-empty-string The regular expression.
      *
      * @see $pattern
      */

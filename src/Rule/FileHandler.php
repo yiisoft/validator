@@ -40,7 +40,7 @@ use const UPLOAD_ERR_OK;
  *
  * @see File
  *
- * @psalm-type FileData = array{
+ * @phpstan-type FileData = array{
  *     status: 'missing'|'upload-error'|'invalid'|'ok',
  *     name: string,
  *     size: int|null,
@@ -98,7 +98,7 @@ final class FileHandler implements RuleHandlerInterface
     }
 
     /**
-     * @psalm-return FileData
+     * @return FileData
      */
     private function getFileData(mixed $value): array
     {
@@ -220,7 +220,7 @@ final class FileHandler implements RuleHandlerInterface
     }
 
     /**
-     * @psalm-param list<string>|null $extensions
+     * @param list<string>|null $extensions
      */
     private function isExtensionValid(string $fileName, ?array $extensions): bool
     {
@@ -233,8 +233,8 @@ final class FileHandler implements RuleHandlerInterface
     }
 
     /**
-     * @psalm-param FileData $file
-     * @psalm-param list<string>|null $mimeTypes
+     * @param FileData $file
+     * @param list<string>|null $mimeTypes
      */
     private function isMimeTypeValid(array $file, ?array $mimeTypes, bool $trustClientMediaType): bool
     {
@@ -262,7 +262,7 @@ final class FileHandler implements RuleHandlerInterface
     }
 
     /**
-     * @psalm-param FileData $file
+     * @param FileData $file
      */
     private function validateSize(array $file, File $rule, ValidationContext $context, Result $result): void
     {
@@ -301,7 +301,7 @@ final class FileHandler implements RuleHandlerInterface
     }
 
     /**
-     * @psalm-param FileData $file
+     * @param FileData $file
      */
     private function detectMimeType(array $file, bool $trustClientMediaType): ?string
     {
@@ -360,10 +360,10 @@ final class FileHandler implements RuleHandlerInterface
     }
 
     /**
-     * @psalm-param FileData|null $file
-     * @psalm-param array<string, scalar|null> $extra
+     * @param FileData|null $file
+     * @param array<string, scalar|null> $extra
      *
-     * @psalm-return array<string, scalar|null>
+     * @return array<string, scalar|null>
      */
     private function getParameters(ValidationContext $context, ?array $file = null, array $extra = []): array
     {

@@ -22,7 +22,7 @@ interface DataSetInterface
      * Returns the validated data as an associative array, where keys are property names and values are their
      * corresponding values. `null` means that implementation does not support getting an array of properties.
      *
-     * @return array|null Validated data as array of properties or `null` when does not support this.
+     * @return array<string, mixed>|null Validated data as array of properties or `null` when does not support this.
      */
     public function getData(): ?array;
 

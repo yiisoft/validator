@@ -23,14 +23,14 @@ use function is_string;
  * @see DateTime
  * @see Time
  *
- * @psalm-import-type IntlDateFormatterFormat from BaseDate
+ * @phpstan-import-type IntlDateFormatterFormat from BaseDate
  */
 abstract class BaseDateHandler implements RuleHandlerInterface
 {
     /**
-     * @psalm-param IntlDateFormatterFormat $dateType
-     * @psalm-param IntlDateFormatterFormat $timeType
-     * @psalm-param non-empty-string|null $timeZone
+     * @param IntlDateFormatterFormat $dateType
+     * @param IntlDateFormatterFormat $timeType
+     * @param non-empty-string|null $timeZone
      */
     public function __construct(
         private readonly int $dateType,
@@ -168,8 +168,8 @@ abstract class BaseDateHandler implements RuleHandlerInterface
     }
 
     /**
-     * @psalm-param IntlDateFormatterFormat $dateType
-     * @psalm-param IntlDateFormatterFormat $timeType
+     * @param IntlDateFormatterFormat $dateType
+     * @param IntlDateFormatterFormat $timeType
      */
     private function prepareValueWithIntlFormat(
         string $value,
@@ -185,7 +185,13 @@ abstract class BaseDateHandler implements RuleHandlerInterface
         return is_int($timestamp) ? $this->makeDateTimeFromTimestamp($timestamp, $timeZone) : null;
     }
 
-    private function formatDate(DateTimeInterface $date, Date|DateTime|Time $rule, ?DateTimeZone $timeZone): string
+    /**
+     * Formats a date for using it in an error message.
+     *
+     * @return string|false Formatted date or `false` when formatting failed, as returned by
+     * {@see IntlDateFormatter::format()}.
+     */
+    private function formatDate(DateTimeInterface $date, Date|DateTime|Time $rule, ?DateTimeZone $timeZone): string|false
     {
         $formatterDateType = $this->getMessageDateTypeFromRule($rule)
             ?? $this->messageDateType
@@ -236,7 +242,7 @@ abstract class BaseDateHandler implements RuleHandlerInterface
     }
 
     /**
-     * @psalm-return IntlDateFormatterFormat
+     * @return IntlDateFormatterFormat
      */
     private function getDateTypeFromRule(Date|DateTime|Time $rule): int
     {
@@ -246,7 +252,7 @@ abstract class BaseDateHandler implements RuleHandlerInterface
     }
 
     /**
-     * @psalm-return IntlDateFormatterFormat
+     * @return IntlDateFormatterFormat
      */
     private function getTimeTypeFromRule(Date|DateTime|Time $rule): int
     {
@@ -256,7 +262,7 @@ abstract class BaseDateHandler implements RuleHandlerInterface
     }
 
     /**
-     * @psalm-return IntlDateFormatterFormat|null
+     * @return IntlDateFormatterFormat|null
      */
     private function getMessageDateTypeFromRule(Date|DateTime|Time $rule): ?int
     {
@@ -264,7 +270,7 @@ abstract class BaseDateHandler implements RuleHandlerInterface
     }
 
     /**
-     * @psalm-return IntlDateFormatterFormat|null
+     * @return IntlDateFormatterFormat|null
      */
     private function getMessageTimeTypeFromRule(Date|DateTime|Time $rule): ?int
     {

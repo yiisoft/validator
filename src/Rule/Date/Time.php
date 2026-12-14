@@ -42,9 +42,9 @@ use Yiisoft\Validator\WhenInterface;
  *
  * @see TimeHandler
  *
- * @psalm-import-type IntlDateFormatterFormat from BaseDate
- * @psalm-import-type SkipOnEmptyValue from SkipOnEmptyInterface
- * @psalm-import-type WhenType from WhenInterface
+ * @phpstan-import-type IntlDateFormatterFormat from BaseDate
+ * @phpstan-import-type SkipOnEmptyValue from SkipOnEmptyInterface
+ * @phpstan-import-type WhenType from WhenInterface
  */
 #[Attribute(Attribute::TARGET_PROPERTY | Attribute::IS_REPEATABLE)]
 final class Time extends BaseDate
@@ -112,11 +112,11 @@ final class Time extends BaseDate
      *
      * @param Closure|null $when A callable to define a condition for applying the rule. See {@see WhenInterface}.
      *
-     * @psalm-param non-empty-string|null $timeZone
-     * @psalm-param IntlDateFormatterFormat|null $timeType
-     * @psalm-param IntlDateFormatterFormat|null $messageTimeType
-     * @psalm-param SkipOnEmptyValue $skipOnEmpty
-     * @psalm-param WhenType $when
+     * @param non-empty-string|null $timeZone
+     * @param IntlDateFormatterFormat|null $timeType
+     * @param IntlDateFormatterFormat|null $messageTimeType
+     * @param SkipOnEmptyValue $skipOnEmpty
+     * @param WhenType $when
      */
     public function __construct(
         ?string $format = null,
@@ -151,7 +151,7 @@ final class Time extends BaseDate
     }
 
     /**
-     * @psalm-return IntlDateFormatterFormat|null
+     * @return IntlDateFormatterFormat|null
      */
     public function getTimeType(): ?int
     {
@@ -159,7 +159,7 @@ final class Time extends BaseDate
     }
 
     /**
-     * @psalm-return IntlDateFormatterFormat|null
+     * @return IntlDateFormatterFormat|null
      */
     public function getMessageTimeType(): ?int
     {

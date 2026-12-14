@@ -20,6 +20,7 @@ use Yiisoft\Validator\ValidatorInterface;
 use function array_unshift;
 use function is_int;
 use function is_iterable;
+use function is_callable;
 
 /**
  * A data set for object data. The object passed to this data set can provide rules and data by implementing
@@ -153,7 +154,8 @@ use function is_iterable;
  *
  * @link https://www.php.net/manual/en/language.attributes.overview.php
  *
- * @psalm-import-type RawRulesMap from ValidatorInterface
+ * @phpstan-import-type RawRulesList from ValidatorInterface
+ * @phpstan-import-type RawRulesMap from ValidatorInterface
  */
 final class ObjectDataSet implements
     RulesProviderInterface,
@@ -181,7 +183,7 @@ final class ObjectDataSet implements
      * (public, protected and private).
      * @param bool $useCache Whether to use cache for data and attribute methods (partially) and rules (completely).
      *
-     * @psalm-param int-mask-of<ReflectionProperty::IS_*> $propertyVisibility
+     * @param int-mask-of<ReflectionProperty::IS_*> $propertyVisibility
      */
     public function __construct(
         /**
@@ -211,7 +213,7 @@ final class ObjectDataSet implements
      *
      * @return iterable The resulting rules is an array with the following structure:
      *
-     * @psalm-return RawRulesMap
+     * @return RawRulesMap
      *
      * ```php
      * [
@@ -245,7 +247,7 @@ final class ObjectDataSet implements
             }
 
             /**
-             * @psalm-var list<RuleInterface> $value If `$key` is string, then `$value` is array of rules
+             * @var list<RuleInterface> $value If `$key` is string, then `$value` is array of rules
              * @see ObjectParser::getRules()
              */
 
@@ -254,9 +256,18 @@ final class ObjectDataSet implements
                 continue;
             }
 
-            $rules[$key] = is_iterable($rules[$key])
-                ? [...$value, ...$rules[$key]]
-                : [...$value, $rules[$key]];
+            $existingRule = $rules[$key];
+            if (is_iterable($existingRule) && !is_callable($existingRule)) {
+                /**
+                 * At this point `$existingRule` contains only rules as it's neither a single rule nor a callable, see
+                 * {@see ObjectParser::getRules()} and {@see RulesProviderInterface::getRules()}.
+                 *
+                 * @var RawRulesList $existingRule
+                 */
+                $rules[$key] = [...$value, ...$existingRule];
+            } else {
+                $rules[$key] = [...$value, $existingRule];
+            }
         }
 
         return $rules;
@@ -305,7 +316,7 @@ final class ObjectDataSet implements
     /**
      * Returns the validated data as array.
      *
-     * @return array|null Result of object {@see DataSetInterface::getData()} method, if it was implemented
+     * @return array<string, mixed>|null Result of object {@see DataSetInterface::getData()} method, if it was implemented
      * {@see DataSetInterface}, otherwise returns the validated data as an associative array - a mapping between
      * property names and their values.
      */

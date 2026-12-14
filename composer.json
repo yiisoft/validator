@@ -43,6 +43,7 @@
         "guzzlehttp/psr7": "^2.13",
         "jetbrains/phpstorm-attributes": "^1.2",
         "phpbench/phpbench": "^1.4.1",
+        "phpstan/phpstan": "^2.4",
         "phpunit/phpunit": "^10.5.46",
         "rector/rector": "^2.6.6",
         "shipmonk/composer-dependency-analyser": "^1.8",
@@ -90,13 +91,13 @@
         }
     },
     "scripts": {
-        "test": "phpunit --testdox --no-interaction",
-        "test-watch": "phpunit-watcher watch",
-        "rector": "vendor/bin/rector process",
-        "infection": "vendor/bin/infection",
-        "dry-run": "vendor/bin/rector process --dry-run",
-        "psalm": "vendor/bin/psalm --config=psalm.xml",
         "cs-fix": "php-cs-fixer fix",
-        "dependency-analyser": "composer-dependency-analyser"
+        "dependency-analyser": "composer-dependency-analyser",
+        "dry-run": "vendor/bin/rector process --dry-run",
+        "infection": "vendor/bin/infection",
+        "phpstan": "phpstan",
+        "rector": "vendor/bin/rector process",
+        "test": "phpunit --testdox --no-interaction",
+        "test-watch": "phpunit-watcher watch"
     }
 }

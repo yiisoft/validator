@@ -18,9 +18,9 @@ use Yiisoft\Validator\WhenInterface;
 /**
  * @see BaseDateHandler
  *
- * @psalm-type IntlDateFormatterFormat = IntlDateFormatter::FULL | IntlDateFormatter::LONG | IntlDateFormatter::MEDIUM | IntlDateFormatter::SHORT | IntlDateFormatter::NONE
- * @psalm-import-type SkipOnEmptyValue from SkipOnEmptyInterface
- * @psalm-import-type WhenType from WhenInterface
+ * @phpstan-type IntlDateFormatterFormat = IntlDateFormatter::FULL | IntlDateFormatter::LONG | IntlDateFormatter::MEDIUM | IntlDateFormatter::SHORT | IntlDateFormatter::NONE
+ * @phpstan-import-type SkipOnEmptyValue from SkipOnEmptyInterface
+ * @phpstan-import-type WhenType from WhenInterface
  */
 abstract class BaseDate implements RuleInterface, SkipOnErrorInterface, WhenInterface, SkipOnEmptyInterface
 {
@@ -29,9 +29,9 @@ abstract class BaseDate implements RuleInterface, SkipOnErrorInterface, WhenInte
     use WhenTrait;
 
     /**
-     * @psalm-param non-empty-string|null $timeZone
-     * @psalm-param SkipOnEmptyValue $skipOnEmpty
-     * @psalm-param WhenType $when
+     * @param non-empty-string|null $timeZone
+     * @param SkipOnEmptyValue $skipOnEmpty
+     * @param WhenType $when
      */
     public function __construct(
         private ?string $format,

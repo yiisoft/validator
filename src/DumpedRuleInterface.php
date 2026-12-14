@@ -56,7 +56,7 @@ interface DumpedRuleInterface extends RuleInterface
      * Note that the values that can't be serialized to frontend such as callable must be excluded because they will be
      * useless on frontend. No exceptions are thrown in such cases.
      *
-     * @return array A rule options.
+     * @return array<int|string, mixed> A rule options.
      */
     public function getOptions(): array;
 }

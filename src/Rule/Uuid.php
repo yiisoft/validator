@@ -6,7 +6,6 @@ namespace Yiisoft\Validator\Rule;
 
 use Attribute;
 use Closure;
-use InvalidArgumentException;
 use Yiisoft\Validator\DumpedRuleInterface;
 use Yiisoft\Validator\Rule\Trait\SkipOnEmptyTrait;
 use Yiisoft\Validator\Rule\Trait\SkipOnErrorTrait;
@@ -18,8 +17,8 @@ use Yiisoft\Validator\WhenInterface;
 /**
  * Checks if the value is a valid UUID.
  *
- * @psalm-import-type SkipOnEmptyValue from SkipOnEmptyInterface
- * @psalm-import-type WhenType from WhenInterface
+ * @phpstan-import-type SkipOnEmptyValue from SkipOnEmptyInterface
+ * @phpstan-import-type WhenType from WhenInterface
  *
  * @see UuidHandler
  */
@@ -33,16 +32,11 @@ final class Uuid implements DumpedRuleInterface, SkipOnEmptyInterface, SkipOnErr
     /**
      * @param string $incorrectInputMessage A message used when the input is incorrect.
      * @param string $message Error message used when validation fails due to the wrong UUID format.
-     * @param bool|callable|null $skipOnEmpty Whether to skip this rule if the validated value is empty / not passed.
+     * @param SkipOnEmptyValue $skipOnEmpty Whether to skip this rule if the validated value is empty / not passed.
      * See {@see SkipOnEmptyInterface}.
      * @param bool $skipOnError Whether to skip this rule if any of the previous rules gave an error. See
      * {@see SkipOnErrorInterface}.
-     * @param Closure|null $when A callable to define a condition for applying the rule. See {@see WhenInterface}.
-     *
-     * @psalm-param SkipOnEmptyValue $skipOnEmpty
-     * @psalm-param WhenType $when
-     *
-     * @throws InvalidArgumentException If configuration is wrong.
+     * @param WhenType $when A callable to define a condition for applying the rule. See {@see WhenInterface}.
      */
     public function __construct(
         private string $incorrectInputMessage = '{Property} must be a string. {type} given.',

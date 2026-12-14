@@ -24,8 +24,8 @@ use function sprintf;
  *
  * @see CallbackHandler
  *
- * @psalm-import-type SkipOnEmptyValue from SkipOnEmptyInterface
- * @psalm-import-type WhenType from WhenInterface
+ * @phpstan-import-type SkipOnEmptyValue from SkipOnEmptyInterface
+ * @phpstan-import-type WhenType from WhenInterface
  */
 #[Attribute(Attribute::TARGET_CLASS | Attribute::TARGET_PROPERTY | Attribute::IS_REPEATABLE)]
 final class Callback implements
@@ -51,8 +51,8 @@ final class Callback implements
      * @param Closure|null $when A callable to define a condition for applying the rule.
      * See {@see WhenInterface}.
      *
-     * @psalm-param SkipOnEmptyValue $skipOnEmpty
-     * @psalm-param WhenType $when
+     * @param SkipOnEmptyValue $skipOnEmpty
+     * @param WhenType $when
      *
      * @throws InvalidArgumentException When neither {@see $callback} nor {@see $method} is specified or
      * both are specified at the same time.
@@ -123,7 +123,6 @@ final class Callback implements
             );
         }
 
-        /** @psalm-suppress MixedMethodCall */
         $this->callback = Closure::bind(fn(mixed ...$args): mixed => $object->{$method}(...$args), $object, $object);
     }
 

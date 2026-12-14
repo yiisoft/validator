@@ -20,21 +20,21 @@ use Yiisoft\Validator\WhenInterface;
  * }
  * ```
  *
- * @psalm-import-type WhenType from WhenInterface
+ * @phpstan-import-type WhenType from WhenInterface
  */
 trait WhenTrait
 {
     /**
      * An immutable setter to change `$when` property.
      *
-     * @psalm-param WhenType $value
+     * @param WhenType $value
      *
      * @param Closure|null $value A new value:
      *
      * - `null` - always apply the validation.
      * - `callable` - apply the validation depending on a return value: `true` - apply, `false` - do not apply.
      *
-     * @return $this The new instance with a changed value.
+     * @return static The new instance with a changed value.
      */
     public function when(?Closure $value): static
     {
@@ -46,7 +46,7 @@ trait WhenTrait
     /**
      * A getter for `$when` property.
      *
-     * @psalm-return WhenType
+     * @return WhenType
      *
      * @return Closure|null Current value:
      *

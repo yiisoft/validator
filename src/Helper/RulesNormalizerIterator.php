@@ -22,25 +22,22 @@ use function sprintf;
  *
  * @template-implements IteratorAggregate<int, RuleInterface>
  *
- * @psalm-import-type SkipOnEmptyCallable from SkipOnEmptyInterface
+ * @phpstan-import-type SkipOnEmptyCallable from SkipOnEmptyInterface
  */
 final class RulesNormalizerIterator implements IteratorAggregate
 {
     /**
-     * @var callable|null A default "skip on empty" condition ({@see SkipOnEmptyInterface}), already normalized. Used to
-     * optimize setting the same value in all the rules. Defaults to `null` meaning that it's not used.
-     *
-     * @psalm-var SkipOnEmptyCallable|null
+     * @var SkipOnEmptyCallable|null A default "skip on empty" condition ({@see SkipOnEmptyInterface}), already
+     * normalized. Used to optimize setting the same value in all the rules. Defaults to `null` meaning that it's not
+     * used.
      */
     private $defaultSkipOnEmptyCondition;
 
     /**
-     * @param iterable $rules A rules' iterable for checking and normalization.
-     * @param callable|null $defaultSkipOnEmptyCondition A default "skip on empty" condition
+     * @param iterable<mixed> $rules A rules' iterable for checking and normalization.
+     * @param SkipOnEmptyCallable|null $defaultSkipOnEmptyCondition A default "skip on empty" condition
      * ({@see SkipOnEmptyInterface}), already normalized. Used to optimize setting the same value in all the rules.
      * Defaults to `null` meaning that it's not used.
-     *
-     * @psalm-param SkipOnEmptyCallable|null $defaultSkipOnEmptyCondition
      */
     public function __construct(
         private readonly iterable $rules,
@@ -64,14 +61,13 @@ final class RulesNormalizerIterator implements IteratorAggregate
      * - If default "skip on empty" condition is set, applies it if possible.
      *
      * @param mixed $rule A raw rule.
-     * @param callable|null $defaultSkipOnEmptyCondition A "skip on empty" condition ({@see SkipOnEmptyInterface}) to
-     * apply as default, already normalized. `null` means there is no condition to apply.
+     * @param SkipOnEmptyCallable|null $defaultSkipOnEmptyCondition A "skip on empty" condition
+     * ({@see SkipOnEmptyInterface}) to apply as default, already normalized. `null` means there is no condition to
+     * apply.
      *
      * @throws InvalidArgumentException When rule is neither a callable nor a {@see RuleInterface} implementation.
      *
      * @return RuleInterface Ready to use rule instance.
-     *
-     * @psalm-param SkipOnEmptyCallable|null $defaultSkipOnEmptyCondition
      */
     private static function normalizeRule(mixed $rule, ?callable $defaultSkipOnEmptyCondition): RuleInterface
     {

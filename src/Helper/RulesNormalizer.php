@@ -26,11 +26,12 @@ use function sprintf;
  *
  * Note that when using {@see Validator}, normalization is performed automatically.
  *
- * @psalm-import-type RawRules from ValidatorInterface
+ * @phpstan-import-type RawRules from ValidatorInterface
+ * @phpstan-import-type RawRulesMap from ValidatorInterface
  *
- * @psalm-type NormalizedRulesList = iterable<int, RuleInterface>
- * @psalm-type NormalizedRulesMap = array<int|string, NormalizedRulesList>
- * @psalm-import-type SkipOnEmptyCallable from SkipOnEmptyInterface
+ * @phpstan-type NormalizedRulesList = iterable<int, RuleInterface>
+ * @phpstan-type NormalizedRulesMap = array<int|string, NormalizedRulesList>
+ * @phpstan-import-type SkipOnEmptyCallable from SkipOnEmptyInterface
  */
 final class RulesNormalizer
 {
@@ -55,28 +56,22 @@ final class RulesNormalizer
      *
      * For properties there is an additional internal validation for being integer / string.
      *
-     * @param callable|iterable|object|string|null $rules Rules source. The following types are supported:
+     * @param RawRules|null $rules Rules source. The following types are supported:
      *
      * - Iterable (can contain single rule instances and callables for individual property).
      * - `null`
      * - Object providing rules via separate method.
      * - Single rule instance / callable.
      * - Name of a class providing rules via PHP attributes.
-     *
-     * @psalm-param RawRules|null $rules
-     *
      * @param mixed|null $data Validated data,
-     * @param callable|null $defaultSkipOnEmptyCondition A default "skip on empty" condition
+     * @param SkipOnEmptyCallable|null $defaultSkipOnEmptyCondition A default "skip on empty" condition
      * ({@see SkipOnEmptyInterface}), already normalized. Used to optimize setting the same value in all the rules.
      * Defaults to `null` meaning that it's not used.
      *
      * @throws InvalidArgumentException When property is neither an integer nor a string.
      * @throws ReflectionException When parsing rules from PHP attributes failed.
      *
-     * @return array Rules normalized as a whole and individually, ready to use for validation.
-     *
-     * @psalm-param SkipOnEmptyCallable|null $defaultSkipOnEmptyCondition
-     * @psalm-return NormalizedRulesMap
+     * @return NormalizedRulesMap Rules normalized as a whole and individually, ready to use for validation.
      */
     public static function normalize(
         callable|iterable|object|string|null $rules = null,
@@ -112,14 +107,13 @@ final class RulesNormalizer
      * - Wrapping a callable with {@see Callback} rule.
      * - Verifying that it's a valid rule instance.
      *
-     * @param callable|iterable|RuleInterface $rules A set of rules or a single rule for normalization.
+     * @param callable|iterable<int, callable|RuleInterface>|RuleInterface $rules A set of rules or a single rule for
+     * normalization.
      *
      * @throws InvalidArgumentException When at least one of the rules is neither a callable nor a {@see RuleInterface}
      * implementation.
      *
-     * @return iterable An iterable with every rule checked and normalized.
-     *
-     * @psalm-return NormalizedRulesList
+     * @return NormalizedRulesList An iterable with every rule checked and normalized.
      */
     public static function normalizeList(iterable|callable|RuleInterface $rules): iterable
     {
@@ -140,27 +134,30 @@ final class RulesNormalizer
      *
      * Note that it only normalizes the type containing rules and not the rules themselves.
      *
-     * @param callable|iterable|object|string|null $rules Rules source. The following types are supported:
+     * @param RawRules|null $rules Rules source. The following types are supported:
      *
      * - Iterable.
      * - `null`
      * - Object providing rules via separate method.
      * - Single rule instance / callable.
      * - Name of a class providing rules via PHP attributes.
-     *
-     * @psalm-param RawRules|null $rules
-     *
      * @param mixed $data Validated data.
      *
      * @throws ReflectionException When parsing rules from PHP attributes failed.
      *
-     * @return iterable An iterable with rules for further individual rules' normalization.
+     * @return RawRulesMap An iterable with rules for further individual rules' normalization.
      */
     private static function prepareRulesIterable(
         callable|iterable|object|string|null $rules,
         mixed $data,
     ): iterable {
-        if (is_iterable($rules)) {
+        if (is_iterable($rules) && !is_callable($rules)) {
+            /**
+             * According to `$rules` documentation any iterable is a rules' map. Callables are excluded here as they are
+             * handled separately below.
+             *
+             * @var RawRulesMap $rules
+             */
             return $rules;
         }
 

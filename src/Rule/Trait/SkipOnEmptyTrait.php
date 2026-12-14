@@ -23,14 +23,14 @@ use function is_bool;
  * }
  * ```
  *
- * @psalm-import-type SkipOnEmptyValue from SkipOnEmptyInterface
+ * @phpstan-import-type SkipOnEmptyValue from SkipOnEmptyInterface
  */
 trait SkipOnEmptyTrait
 {
     /**
      * @var bool|callable|null $skipOnEmpty Whether to skip this rule if the validated value is empty / not passed.
      * See {@see SkipOnEmptyInterface}.
-     * @psalm-var SkipOnEmptyValue $skipOnEmpty
+     * @var SkipOnEmptyValue $skipOnEmpty
      */
     private mixed $skipOnEmpty = null;
 
@@ -39,9 +39,9 @@ trait SkipOnEmptyTrait
      *
      * @param bool|callable|null $value A new value.
      *
-     * @return $this The new instance with a changed value.
+     * @return static The new instance with a changed value.
      *
-     * @psalm-param SkipOnEmptyValue $value
+     * @param SkipOnEmptyValue $value
      */
     public function skipOnEmpty(bool|callable|null $value): static
     {
@@ -55,7 +55,7 @@ trait SkipOnEmptyTrait
      *
      * @return bool|callable|null A current raw (non-normalized) value.
      *
-     * @psalm-return SkipOnEmptyValue
+     * @return SkipOnEmptyValue
      */
     public function getSkipOnEmpty(): bool|callable|null
     {

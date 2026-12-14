@@ -27,8 +27,8 @@ use function is_string;
  * The only built-in implementation of {@see ValidatorInterface}, the main class / entry point processing all the data
  * and rules with validation context together and performing the actual validation.
  *
- * @psalm-import-type SkipOnEmptyCallable from SkipOnEmptyInterface
- * @psalm-import-type SkipOnEmptyValue from SkipOnEmptyInterface
+ * @phpstan-import-type SkipOnEmptyCallable from SkipOnEmptyInterface
+ * @phpstan-import-type SkipOnEmptyValue from SkipOnEmptyInterface
  */
 final class Validator implements ValidatorInterface
 {
@@ -43,10 +43,8 @@ final class Validator implements ValidatorInterface
     private RuleHandlerResolverInterface $ruleHandlerResolver;
 
     /**
-     * @var callable A default "skip on empty" condition ({@see SkipOnEmptyInterface}), already normalized. Used to
-     * optimize setting the same value in all the rules.
-     *
-     * @psalm-var SkipOnEmptyCallable
+     * @var SkipOnEmptyCallable A default "skip on empty" condition ({@see SkipOnEmptyInterface}), already normalized.
+     * Used to optimize setting the same value in all the rules.
      */
     private $defaultSkipOnEmptyCondition;
 
@@ -74,7 +72,7 @@ final class Validator implements ValidatorInterface
      * messages that requires format only. If not provided, message is returned as is.
      * @param string $messageFormatterLocale Locale to use when error message requires format only.
      *
-     * @psalm-param SkipOnEmptyValue $defaultSkipOnEmpty
+     * @param SkipOnEmptyValue $defaultSkipOnEmpty
      */
     public function __construct(
         ?RuleHandlerResolverInterface $ruleHandlerResolver = null,
@@ -104,11 +102,11 @@ final class Validator implements ValidatorInterface
      * @param bool|callable|null $value A new raw non-normalized "skip on empty" value (see
      * {@see SkipOnEmptyInterface::getSkipOnEmpty()}).
      *
-     * @return $this The new instance with a changed value.
+     * @return static The new instance with a changed value.
      *
      * @see $defaultSkipOnEmptyCondition
      *
-     * @psalm-param SkipOnEmptyValue $value
+     * @param SkipOnEmptyValue $value
      */
     public function withDefaultSkipOnEmptyCondition(bool|callable|null $value): static
     {
@@ -186,7 +184,7 @@ final class Validator implements ValidatorInterface
      * @param mixed $value The validated value of any type.
      * @param iterable $rules Normalized rules ({@see RuleInterface} that can be iterated).
      *
-     * @psalm-param iterable<RuleInterface> $rules
+     * @param iterable<RuleInterface> $rules
      *
      * @param ValidationContext $context Validation context.
      *

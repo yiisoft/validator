@@ -25,8 +25,8 @@ use Yiisoft\Validator\WhenInterface;
  *
  * @see SubsetHandler Corresponding handler performing the actual validation.
  *
- * @psalm-import-type SkipOnEmptyValue from SkipOnEmptyInterface
- * @psalm-import-type WhenType from WhenInterface
+ * @phpstan-import-type SkipOnEmptyValue from SkipOnEmptyInterface
+ * @phpstan-import-type WhenType from WhenInterface
  */
 #[Attribute(Attribute::TARGET_PROPERTY | Attribute::IS_REPEATABLE)]
 final class Subset implements DumpedRuleInterface, SkipOnErrorInterface, WhenInterface, SkipOnEmptyInterface
@@ -36,7 +36,7 @@ final class Subset implements DumpedRuleInterface, SkipOnErrorInterface, WhenInt
     use WhenTrait;
 
     /**
-     * @param iterable $values A set of values to check against. Nested arrays are supported too (the order of values in
+     * @param iterable<mixed> $values A set of values to check against. Nested arrays are supported too (the order of values in
      * lists must match, the order of keys in associative arrays is not important).
      * @param bool $strict Whether the comparison for each value in the set is strict:
      *
@@ -62,14 +62,11 @@ final class Subset implements DumpedRuleInterface, SkipOnErrorInterface, WhenInt
      * You may use the following placeholders in the message:
      *
      * - `{property}`: the translated label of the property being validated.
-     * @param bool|callable|null $skipOnEmpty Whether to skip this rule if the validated value is empty / not passed.
+     * @param SkipOnEmptyValue $skipOnEmpty Whether to skip this rule if the validated value is empty / not passed.
      * See {@see SkipOnEmptyInterface}.
      * @param bool $skipOnError Whether to skip this rule if any of the previous rules gave an error. See
      * {@see SkipOnErrorInterface}.
-     * @param Closure|null $when A callable to define a condition for applying the rule. See {@see WhenInterface}.
-     *
-     * @psalm-param SkipOnEmptyValue $skipOnEmpty
-     * @psalm-param WhenType $when
+     * @param WhenType $when A callable to define a condition for applying the rule. See {@see WhenInterface}.
      */
     public function __construct(
         private iterable $values,
@@ -91,7 +88,7 @@ final class Subset implements DumpedRuleInterface, SkipOnErrorInterface, WhenInt
     /**
      * Gets a set of values to check against.
      *
-     * @return iterable A set of values.
+     * @return iterable<mixed> A set of values.
      */
     public function getValues(): iterable
     {

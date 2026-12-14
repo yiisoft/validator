@@ -52,7 +52,7 @@ final class TrueValueHandler implements RuleHandlerInterface
      *
      * @return array A mapping between property names and their values.
      *
-     * @psalm-return array<string,scalar|null>
+     * @return array<string,scalar|null>
      */
     private function getCommonResultParameters(TrueValue $rule, ValidationContext $context): array
     {

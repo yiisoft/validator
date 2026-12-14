@@ -50,6 +50,8 @@ final class SingleValueDataSet implements DataWrapperInterface
 
     /**
      * Returns the validated data as array.
+     *
+     * @return array<string, mixed>|null Always `null` as a single value is validated instead of properties.
      */
     public function getData(): ?array
     {

@@ -18,8 +18,7 @@ use function is_string;
 final class Result
 {
     /**
-     * @var Error[] Validation errors.
-     * @psalm-var list<Error>
+     * @var list<Error> Validation errors.
      */
     private array $errors = [];
 
@@ -52,8 +51,7 @@ final class Result
     }
 
     /**
-     * @return Error[] Validation errors.
-     * @psalm-return list<Error>
+     * @return list<Error> Validation errors.
      */
     public function getErrors(): array
     {
@@ -63,8 +61,7 @@ final class Result
     /**
      * Get errors messages as an array of strings.
      *
-     * @return string[] Array messages as strings.
-     * @psalm-return list<string>
+     * @return list<string> Array messages as strings.
      */
     public function getErrorMessages(): array
     {
@@ -82,7 +79,7 @@ final class Result
      *
      * @return array Arrays of error messages indexed by property path.
      *
-     * @psalm-return array<string, non-empty-list<string>>
+     * @return array<string, non-empty-list<string>>
      */
     public function getErrorMessagesIndexedByPath(string $separator = '.', ?string $escape = '.'): array
     {
@@ -105,7 +102,7 @@ final class Result
      *
      * @return array Strings of error messages indexed by property path.
      *
-     * @psalm-return array<string, string>
+     * @return array<string, string>
      */
     public function getFirstErrorMessagesIndexedByPath(string $separator = '.', ?string $escape = '.'): array
     {
@@ -124,7 +121,7 @@ final class Result
      *
      * @return array Arrays of error messages indexed by property name.
      *
-     * @psalm-return array<string, non-empty-list<string>>
+     * @return array<string, non-empty-list<string>>
      */
     public function getErrorMessagesIndexedByProperty(): array
     {
@@ -147,7 +144,7 @@ final class Result
      *
      * @return array Strings of error messages indexed by property name.
      *
-     * @psalm-return array<string, string>
+     * @return array<string, string>
      */
     public function getFirstErrorMessagesIndexedByProperty(): array
     {
@@ -170,7 +167,7 @@ final class Result
      *
      * @return Error[] Array of error objects.
      *
-     * @psalm-return list<Error>
+     * @return list<Error>
      */
     public function getPropertyErrors(string $property): array
     {
@@ -189,7 +186,7 @@ final class Result
      *
      * @return string[] Error messages.
      *
-     * @psalm-return list<string>
+     * @return list<string>
      */
     public function getPropertyErrorMessages(string $property): array
     {
@@ -206,8 +203,8 @@ final class Result
     /**
      * Get an array of error messages for the path specified.
      *
-     * @psalm-param list<string> $path
-     * @psalm-return list<string>
+     * @param list<string> $path
+     * @return list<string>
      */
     public function getPropertyErrorMessagesByPath(array $path): array
     {
@@ -232,7 +229,7 @@ final class Result
      *
      * @return array Arrays of error messages for the property specified indexed by property path.
      *
-     * @psalm-return array<string, non-empty-list<string>>
+     * @return array<string, non-empty-list<string>>
      */
     public function getPropertyErrorMessagesIndexedByPath(
         string $property,
@@ -257,7 +254,7 @@ final class Result
      *
      * @return string[] Error messages.
      *
-     * @psalm-return list<string>
+     * @return list<string>
      */
     public function getCommonErrorMessages(): array
     {
@@ -271,12 +268,12 @@ final class Result
      * @param array $parameters Parameters used for {@see $message} translation - a mapping between parameter
      * names and values. See {@see Error::$parameters}.
      *
-     * @psalm-param array<string,scalar|null> $parameters
+     * @param array<string,scalar|null> $parameters
      *
      * @param array $valuePath A sequence of keys determining where a value caused the validation
      * error is located within a nested structure. See {@see Error::$valuePath}.
      *
-     * @psalm-param list<int|string> $valuePath
+     * @param list<int|string> $valuePath
      *
      * @return $this Same instance of result.
      */
@@ -291,8 +288,8 @@ final class Result
      *
      * @see addError()
      *
-     * @psalm-param array<string,scalar|null> $parameters
-     * @psalm-param list<int|string> $valuePath
+     * @param array<string,scalar|null> $parameters
+     * @param list<int|string> $valuePath
      *
      * @return $this Same instance of result.
      */
@@ -307,8 +304,8 @@ final class Result
      *
      * @see addError()
      *
-     * @psalm-param array<string,scalar|null> $parameters
-     * @psalm-param list<int|string> $valuePath
+     * @param array<string,scalar|null> $parameters
+     * @param list<int|string> $valuePath
      *
      * @return $this Same instance of result.
      */

@@ -32,8 +32,10 @@ use function is_scalar;
  *
  * @see CompareHandler
  *
- * @psalm-import-type SkipOnEmptyValue from SkipOnEmptyInterface
- * @psalm-import-type WhenType from WhenInterface
+ * @phpstan-import-type SkipOnEmptyValue from SkipOnEmptyInterface
+ * @phpstan-import-type WhenType from WhenInterface
+ *
+ * @phpstan-type CompareOperator = '=='|'==='|'!='|'!=='|'>'|'>='|'<'|'<='
  */
 abstract class AbstractCompare implements
     DumpedRuleInterface,
@@ -48,7 +50,6 @@ abstract class AbstractCompare implements
     /**
      * A default for {@see $incorrectInputMessage}.
      *
-     * @psalm-suppress MissingClassConstType
      */
     protected const DEFAULT_INCORRECT_INPUT_MESSAGE = 'The allowed types for {property} are integer, float, string, '
         . 'boolean, null and object implementing \Stringable interface or \DateTimeInterface. {type} given.';
@@ -56,7 +57,6 @@ abstract class AbstractCompare implements
     /**
      * A default for {@see $incorrectDataSetTypeMessage}.
      *
-     * @psalm-suppress MissingClassConstType
      */
     protected const DEFAULT_INCORRECT_DATA_SET_TYPE_MESSAGE = '{Property} returned from a custom data set must have '
         . 'one of the following types: integer, float, string, boolean, null or an object implementing \Stringable '
@@ -67,14 +67,12 @@ abstract class AbstractCompare implements
      *
      * @see CompareType
      *
-     * @psalm-suppress MissingClassConstType
      */
     private const VALID_TYPES = [CompareType::ORIGINAL, CompareType::STRING, CompareType::NUMBER];
 
     /**
      * Map of valid operators. It's used instead of a list for better performance.
      *
-     * @psalm-suppress MissingClassConstType
      */
     private const VALID_OPERATORS_MAP = [
         '==' => 1,
@@ -133,9 +131,9 @@ abstract class AbstractCompare implements
      * {@see https://www.php.net/manual/en/language.operators.comparison.php} and PHP type comparison tables -
      * {@see https://www.php.net/manual/en/types.comparisons.php} sections in official PHP documentation.
      *
-     * @psalm-param CompareType::ORIGINAL | CompareType::STRING | CompareType::NUMBER $type
+     * @param CompareType::ORIGINAL | CompareType::STRING | CompareType::NUMBER $type
      *
-     * @param string $operator The operator for comparison. The following operators are supported:
+     * @param CompareOperator $operator The operator for comparison. The following operators are supported:
      *
      * - `==`: check if two values are equal. The comparison is done in non-strict mode.
      * - `===`: check if two values are equal. The comparison is done in strict mode.
@@ -152,8 +150,8 @@ abstract class AbstractCompare implements
      * @param Closure|null $when A callable to define a condition for applying the rule.
      * See {@see WhenInterface}.
      *
-     * @psalm-param SkipOnEmptyValue $skipOnEmpty
-     * @psalm-param WhenType $when
+     * @param SkipOnEmptyValue $skipOnEmpty
+     * @param WhenType $when
      */
     public function __construct(
         private mixed $targetValue = null,
@@ -220,7 +218,7 @@ abstract class AbstractCompare implements
      * @return string The type of the values being compared. Either {@see CompareType::STRING}
      * or {@see CompareType::NUMBER}.
      *
-     * @psalm-return CompareType::ORIGINAL | CompareType::STRING | CompareType::NUMBER $type
+     * @return CompareType::ORIGINAL | CompareType::STRING | CompareType::NUMBER $type
      *
      * @see $type
      */
@@ -232,7 +230,7 @@ abstract class AbstractCompare implements
     /**
      * Get the operator for comparison.
      *
-     * @return string The operator for comparison.
+     * @return CompareOperator The operator for comparison.
      *
      * @see $operator
      */

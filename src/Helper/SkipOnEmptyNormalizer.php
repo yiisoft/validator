@@ -14,8 +14,8 @@ use Yiisoft\Validator\SkipOnEmptyInterface;
  *
  * @internal
  *
- * @psalm-import-type SkipOnEmptyCallable from SkipOnEmptyInterface
- * @psalm-import-type SkipOnEmptyValue from SkipOnEmptyInterface
+ * @phpstan-import-type SkipOnEmptyCallable from SkipOnEmptyInterface
+ * @phpstan-import-type SkipOnEmptyValue from SkipOnEmptyInterface
  */
 final class SkipOnEmptyNormalizer
 {
@@ -31,8 +31,8 @@ final class SkipOnEmptyNormalizer
      *
      * @return callable An empty condition as a callable.
      *
-     * @psalm-param SkipOnEmptyValue $skipOnEmpty
-     * @psalm-return SkipOnEmptyCallable
+     * @param SkipOnEmptyValue $skipOnEmpty
+     * @return SkipOnEmptyCallable
      */
     public static function normalize(bool|callable|null $skipOnEmpty): callable
     {

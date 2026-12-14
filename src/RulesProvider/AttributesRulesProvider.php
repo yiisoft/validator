@@ -90,7 +90,7 @@ use Yiisoft\Validator\ValidatorInterface;
  *
  * @link https://www.php.net/manual/en/language.attributes.overview.php
  *
- * @psalm-import-type RawRulesMap from ValidatorInterface
+ * @phpstan-import-type RawRulesMap from ValidatorInterface
  */
 final class AttributesRulesProvider implements RulesProviderInterface
 {
@@ -106,7 +106,7 @@ final class AttributesRulesProvider implements RulesProviderInterface
      * (public, protected and private).
      * @param bool $skipStaticProperties Whether the properties with "static" modifier must be skipped.
      *
-     * @psalm-param int-mask-of<ReflectionProperty::IS_*> $propertyVisibility
+     * @param int-mask-of<ReflectionProperty::IS_*> $propertyVisibility
      */
     public function __construct(
         string|object $source,
@@ -131,7 +131,7 @@ final class AttributesRulesProvider implements RulesProviderInterface
      * ],
      * ```
      *
-     * @psalm-return RawRulesMap
+     * @return RawRulesMap
      */
     public function getRules(): iterable
     {

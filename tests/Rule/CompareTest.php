@@ -20,6 +20,7 @@ use Yiisoft\Validator\Tests\Rule\Base\RuleWithOptionsTestTrait;
 use Yiisoft\Validator\Tests\Rule\Base\SkipOnErrorTestTrait;
 use Yiisoft\Validator\Tests\Rule\Base\WhenTestTrait;
 use Yiisoft\Validator\Tests\Support\Data\CompareObject;
+use Yiisoft\Validator\Validator;
 
 use function is_string;
 use function sprintf;
@@ -50,6 +51,28 @@ final class CompareTest extends RuleTestCase
         $this->expectExceptionMessage($message);
 
         new Compare(1, operator: '=');
+    }
+
+    public function testNumberTypeWithNotCastableTargetValue(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage(
+            'Only `null`, scalar, Stringable and DateTimeInterface values are allowed for normalization to a number,'
+            . ' "array" given.',
+        );
+
+        (new Validator())->validate(1, new Compare(['target'], type: CompareType::NUMBER));
+    }
+
+    public function testStringTypeWithNotCastableTargetValue(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+        $this->expectExceptionMessage(
+            'Only `null`, scalar, Stringable and DateTimeInterface values are allowed for normalization to a string,'
+            . ' "array" given.',
+        );
+
+        (new Validator())->validate(1, new Compare(['target'], type: CompareType::STRING));
     }
 
     public function testGetName(): void

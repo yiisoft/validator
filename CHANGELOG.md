@@ -2,7 +2,7 @@
 
 ## 2.6.3 under development
 
-- no changes in this release.
+- Chg #831: Replace Psalm with PHPStan (@dyaskur)
 
 ## 2.6.2 November 23, 2026
 

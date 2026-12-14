@@ -52,7 +52,7 @@ final class BooleanValueHandler implements RuleHandlerInterface
      *
      * @return array A mapping between property names and their values.
      *
-     * @psalm-return array<string,scalar|null>
+     * @return array<string,scalar|null>
      */
     private function getCommonResultParameters(BooleanValue $rule, ValidationContext $context): array
     {

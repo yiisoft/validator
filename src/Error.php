@@ -44,7 +44,7 @@ final class Error
      *
      * @link https://www.php.net/manual/ru/function.is-scalar.php
      *
-     * @psalm-param array<string, scalar|null> $parameters
+     * @param array<string, scalar|null> $parameters
      *
      * @param array $valuePath A sequence of keys determining where a value caused the validation error is located
      * within a nested structure. Examples of different value paths:
@@ -73,8 +73,8 @@ final class Error
      *  - `Error::MESSAGE_FORMAT` - format message;
      *  - `Error::MESSAGE_TRANSLATE` - translate message (translator do formatting also).
      *
-     * @psalm-param list<int|string> $valuePath
-     * @psalm-param self::MESSAGE_* $messageProcessing
+     * @param list<int|string> $valuePath
+     * @param self::MESSAGE_* $messageProcessing
      */
     public function __construct(
         string|Stringable $message,
@@ -100,7 +100,7 @@ final class Error
      *
      * @return array A mapping between parameter names and values.
      *
-     * @psalm-return array<string, scalar|null>
+     * @return array<string, scalar|null>
      */
     public function getParameters(): array
     {
@@ -115,7 +115,7 @@ final class Error
      * When it's null path is returned without escaping.
      *
      * @return array A list of keys for nested structures or an empty array otherwise.
-     * @psalm-return list<int|string>
+     * @return list<int|string>
      */
     public function getValuePath(?string $escape = null): array
     {
@@ -136,7 +136,7 @@ final class Error
     /**
      * Returns error message processing type.
      *
-     * @psalm-return self::MESSAGE_*
+     * @return self::MESSAGE_*
      */
     public function getMessageProcessing(): int
     {
