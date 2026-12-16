@@ -2,7 +2,8 @@
 
 ## 2.6.3 under development
 
-- no changes in this release.
+- Enh #393: Remove hardcoded empty condition in `FilledAtLeastHandler` and add `emptyCondition` and
+  `defaultEmptyCondition` options (@abu-tahir-0)
 
 ## 2.6.2 November 23, 2026
 

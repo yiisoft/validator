@@ -24,6 +24,8 @@ use function count;
  *
  * @see FilledAtLeastHandler
  *
+ * @psalm-type EmptyConditionType = callable(mixed,bool):bool
+ *
  * @psalm-import-type SkipOnEmptyValue from SkipOnEmptyInterface
  * @psalm-import-type WhenType from WhenInterface
  */
@@ -33,6 +35,20 @@ final class FilledAtLeast implements DumpedRuleInterface, SkipOnErrorInterface, 
     use SkipOnEmptyTrait;
     use SkipOnErrorTrait;
     use WhenTrait;
+
+    /**
+     * @var callable|null An empty condition (either a callable or class implementing `__invoke()` method) used to
+     * determine emptiness of the values of the properties. The signature must be like the following:
+     *
+     * ```php
+     * function (mixed $value, bool $isPropertyMissing): bool
+     * ```
+     *
+     * `$isPropertyMissing` is a flag defining whether the property is missing (not used / not passed at all).
+     *
+     * @psalm-var EmptyConditionType|null
+     */
+    private $emptyCondition;
 
     /**
      * @param string[] $properties The list of required properties that will be checked.
@@ -57,9 +73,12 @@ final class FilledAtLeast implements DumpedRuleInterface, SkipOnErrorInterface, 
      * See {@see SkipOnErrorInterface}.
      * @param Closure|null $when A callable to define a condition for applying the rule.
      * See {@see WhenInterface}.
+     * @param callable|null $emptyCondition An empty condition used to determine emptiness of the values of the
+     * properties. When not set, {@see FilledAtLeastHandler::$defaultEmptyCondition} is used.
      *
      * @psalm-param SkipOnEmptyValue $skipOnEmpty
      * @psalm-param WhenType $when
+     * @psalm-param EmptyConditionType|null $emptyCondition
      */
     public function __construct(
         private array $properties,
@@ -69,12 +88,14 @@ final class FilledAtLeast implements DumpedRuleInterface, SkipOnErrorInterface, 
         bool|callable|null $skipOnEmpty = null,
         private bool $skipOnError = false,
         private ?Closure $when = null,
+        ?callable $emptyCondition = null,
     ) {
         if ($min > count($this->properties)) {
             throw new InvalidArgumentException('$min must be no greater than amount of $properties.');
         }
 
         $this->skipOnEmpty = $skipOnEmpty;
+        $this->emptyCondition = $emptyCondition;
     }
 
     public function getName(): string
@@ -128,6 +149,20 @@ final class FilledAtLeast implements DumpedRuleInterface, SkipOnErrorInterface, 
     public function getMessage(): string
     {
         return $this->message;
+    }
+
+    /**
+     * Gets empty condition used to determine emptiness of the values of the properties.
+     *
+     * @return callable|null Empty condition.
+     *
+     * @psalm-return EmptyConditionType|null
+     *
+     * @see $emptyCondition
+     */
+    public function getEmptyCondition(): ?callable
+    {
+        return $this->emptyCondition;
     }
 
     public function getOptions(): array

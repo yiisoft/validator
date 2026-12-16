@@ -4,8 +4,11 @@ declare(strict_types=1);
 
 namespace Yiisoft\Validator\Tests\Rule;
 
+use Closure;
 use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Yiisoft\Validator\EmptyCondition\NeverEmpty;
+use Yiisoft\Validator\EmptyCondition\WhenNull;
 use Yiisoft\Validator\Rule\FilledAtLeast;
 use Yiisoft\Validator\Rule\FilledAtLeastHandler;
 use Yiisoft\Validator\Tests\Rule\Base\DifferentRuleInHandlerTestTrait;
@@ -34,6 +37,28 @@ final class FilledAtLeastTest extends RuleTestCase
     {
         $rule = new FilledAtLeast(['prop']);
         $this->assertSame(FilledAtLeast::class, $rule->getName());
+    }
+
+    public function testEmptyConditionIsNullByDefault(): void
+    {
+        $rule = new FilledAtLeast(['prop']);
+        $this->assertNull($rule->getEmptyCondition());
+    }
+
+    public static function dataGetEmptyCondition(): array
+    {
+        return [
+            'when null' => [new WhenNull(), WhenNull::class],
+            'closure' => [static fn() => false, Closure::class],
+        ];
+    }
+
+    #[DataProvider('dataGetEmptyCondition')]
+    public function testGetEmptyCondition(?callable $callback, string $expectedCallbackClassName): void
+    {
+        $rule = new FilledAtLeast(['prop'], emptyCondition: $callback);
+
+        $this->assertInstanceOf($expectedCallbackClassName, $rule->getEmptyCondition());
     }
 
     public function testPropertyIsNull(): void
@@ -209,6 +234,19 @@ final class FilledAtLeastTest extends RuleTestCase
             'class property' => [
                 new AtLeastDto(1),
             ],
+            'custom empty condition' => [
+                ['prop1' => '', 'prop2' => ''],
+                [new FilledAtLeast(['prop1', 'prop2'], min: 2, emptyCondition: new NeverEmpty())],
+            ],
+            'custom empty condition treats null as filled' => [
+                ['prop1' => null, 'prop2' => null],
+                [new FilledAtLeast(['prop1', 'prop2'], min: 2, emptyCondition: new NeverEmpty())],
+            ],
+            'handler-level default empty condition' => [
+                ['prop1' => '', 'prop2' => ''],
+                [new FilledAtLeast(['prop1', 'prop2'], min: 2)],
+                [FilledAtLeastHandler::class => new FilledAtLeastHandler(defaultEmptyCondition: new NeverEmpty())],
+            ],
         ];
     }
 
@@ -286,6 +324,17 @@ final class FilledAtLeastTest extends RuleTestCase
                 null,
                 ['' => ['At least 1 property from this list must be filled for value: "A", "B", "C".']],
             ],
+            'custom empty condition' => [
+                ['prop1' => 1, 'prop2' => 2],
+                [
+                    new FilledAtLeast(
+                        ['prop1', 'prop2'],
+                        min: 2,
+                        emptyCondition: static fn(mixed $value): bool => $value === 1,
+                    ),
+                ],
+                ['' => ['At least 2 properties from this list must be filled for value: "prop1", "prop2".']],
+            ],
         ];
     }
 
@@ -298,6 +347,32 @@ final class FilledAtLeastTest extends RuleTestCase
     {
         $when = static fn(mixed $value): bool => $value !== null;
         $this->testWhenInternal(new FilledAtLeast(['prop']), new FilledAtLeast(['prop'], when: $when));
+    }
+
+    public function testDefaultEmptyConditionInHandler(): void
+    {
+        $handler = new FilledAtLeastHandler(defaultEmptyCondition: new NeverEmpty());
+
+        $result = $handler->validate(
+            ['prop1' => '', 'prop2' => ''],
+            new FilledAtLeast(['prop1', 'prop2'], min: 2),
+            new ValidationContext(),
+        );
+
+        $this->assertTrue($result->isValid());
+    }
+
+    public function testEmptyConditionOverridesDefaultEmptyConditionInHandler(): void
+    {
+        $handler = new FilledAtLeastHandler(defaultEmptyCondition: new NeverEmpty());
+
+        $result = $handler->validate(
+            ['prop1' => null, 'prop2' => 1],
+            new FilledAtLeast(['prop1', 'prop2'], min: 2, emptyCondition: new WhenNull()),
+            new ValidationContext(),
+        );
+
+        $this->assertFalse($result->isValid());
     }
 
     protected function getDifferentRuleInHandlerItems(): array
