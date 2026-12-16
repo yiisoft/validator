@@ -2,7 +2,7 @@
 
 ## 2.6.3 under development
 
-- no changes in this release.
+- Bug #825: Fix error message formatting when a parameter contains invalid UTF-8 (@abu-tahir-0)
 
 ## 2.6.2 November 23, 2026
 
