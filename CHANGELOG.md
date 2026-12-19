@@ -1,5 +1,9 @@
 # Yii Validator Change Log
 
+## 2.6.4 under development
+
+- no changes in this release.
+
 ## 2.6.3 December 19, 2026
 
 - Chg #831: Replace Psalm with PHPStan (@dyaskur, @vjik)
