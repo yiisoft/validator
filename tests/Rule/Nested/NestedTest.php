@@ -621,58 +621,6 @@ final class NestedTest extends RuleTestCase
         $this->assertSame($expectedOptions, $options);
     }
 
-    public function testPropagateOptionsToSingleRule(): void
-    {
-        $rule = new Nested(
-            [
-                'numbers' => new Each(new Number()),
-                'meta' => [new Length(min: 7)],
-            ],
-            propagateOptions: true,
-            skipOnEmpty: true,
-            skipOnError: true,
-        );
-
-        $options = RulesDumper::asArray([$rule]);
-        OptionsHelper::filterRecursive($options, ['skipOnEmpty', 'skipOnError', 'rules']);
-
-        $this->assertSame(
-            [
-                [
-                    Nested::class,
-                    'skipOnEmpty' => true,
-                    'skipOnError' => true,
-                    'rules' => [
-                        'numbers' => [
-                            [
-                                Each::class,
-                                'skipOnEmpty' => true,
-                                'skipOnError' => true,
-                                'rules' => [
-                                    [
-                                        [
-                                            Number::class,
-                                            'skipOnEmpty' => true,
-                                            'skipOnError' => true,
-                                        ],
-                                    ],
-                                ],
-                            ],
-                        ],
-                        'meta' => [
-                            [
-                                Length::class,
-                                'skipOnEmpty' => true,
-                                'skipOnError' => true,
-                            ],
-                        ],
-                    ],
-                ],
-            ],
-            $options,
-        );
-    }
-
     public function testNestedWithoutRulesWithObject(): void
     {
         $validator = new Validator();

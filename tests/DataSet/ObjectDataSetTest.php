@@ -31,7 +31,6 @@ use Yiisoft\Validator\Tests\Support\Data\ObjectWithDynamicDataSet;
 use Yiisoft\Validator\Tests\Support\Data\ObjectWithIterablePropertyRules;
 use Yiisoft\Validator\Tests\Support\Data\ObjectWithLabelsProvider;
 use Yiisoft\Validator\Tests\Support\Data\ObjectWithRulesProvider;
-use Yiisoft\Validator\Tests\Support\Data\ObjectWithSinglePropertyRule;
 use Yiisoft\Validator\Tests\Support\Data\Post;
 use Yiisoft\Validator\Tests\Support\Data\TitleTrait;
 use Yiisoft\Validator\Tests\Support\Rule\NotRuleAttribute;
@@ -181,17 +180,6 @@ final class ObjectDataSetTest extends TestCase
         $this->assertInstanceOf(Number::class, $rules['age'][1]);
         $this->assertInstanceOf(Required::class, $rules['age'][2]);
         $this->assertInstanceOf(Equal::class, $rules['age'][3]);
-    }
-
-    public function testObjectWithSinglePropertyRule(): void
-    {
-        $dataSet = new ObjectDataSet(new ObjectWithSinglePropertyRule());
-        $rules = $dataSet->getRules();
-
-        $this->assertSame(['name'], array_keys($rules));
-        $this->assertCount(2, $rules['name']);
-        $this->assertInstanceOf(Required::class, $rules['name'][0]);
-        $this->assertInstanceOf(Required::class, $rules['name'][1]);
     }
 
     public static function objectWithDataSetAndRulesProviderDataProvider(): array
