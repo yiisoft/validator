@@ -1,11 +1,11 @@
 # Yii Validator Change Log
 
-## 2.6.3 under development
+## 2.6.3 December 19, 2026
 
-- Enh #832: Add PHP 8.6 support (@dyaskur)
 - Chg #831: Replace Psalm with PHPStan (@dyaskur, @vjik)
 - Enh #831: Narrow return type of `InvalidCallbackReturnTypeException::getSolution()` from `string|null` to `string`
   (@vjik)
+- Enh #832: Add PHP 8.6 support (@dyaskur)
 
 ## 2.6.2 November 23, 2026
 
