@@ -23,6 +23,7 @@ use Yiisoft\Validator\Validator;
 
 use const UPLOAD_ERR_NO_FILE;
 use const UPLOAD_ERR_OK;
+use const PHP_VERSION_ID;
 
 final class ImageTest extends RuleTestCase
 {
