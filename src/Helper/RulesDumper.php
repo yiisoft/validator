@@ -62,7 +62,7 @@ final class RulesDumper
      * ],
      * ```
      *
-     * @param iterable<int|string, RuleInterface|iterable<mixed>> $rules Arrays of rule objects indexed by properties.
+     * @param iterable<mixed> $rules Arrays of rule objects indexed by properties.
      *
      * @return mixed[][] Array of rule names and corresponding settings indexed by properties.
      */
