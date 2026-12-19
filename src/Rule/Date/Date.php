@@ -42,9 +42,9 @@ use Yiisoft\Validator\WhenInterface;
  *
  * @see DateHandler
  *
- * @psalm-import-type IntlDateFormatterFormat from BaseDate
- * @psalm-import-type SkipOnEmptyValue from SkipOnEmptyInterface
- * @psalm-import-type WhenType from WhenInterface
+ * @phpstan-import-type IntlDateFormatterFormat from BaseDate
+ * @phpstan-import-type SkipOnEmptyValue from SkipOnEmptyInterface
+ * @phpstan-import-type WhenType from WhenInterface
  */
 #[Attribute(Attribute::TARGET_PROPERTY | Attribute::IS_REPEATABLE)]
 final class Date extends BaseDate
@@ -65,10 +65,10 @@ final class Date extends BaseDate
      * 'php:m/d/Y' // the same date in PHP format
      * ```
      *
-     * @param int|null $dateType Format of the date determined by one of the `IntlDateFormatter` constants. It is used when
-     * {@see $format} is not set.
+     * @param IntlDateFormatterFormat|null $dateType Format of the date determined by one of the `IntlDateFormatter`
+     * constants. It is used when {@see $format} is not set.
      *
-     * @param string|null $timeZone The timezone to use for parsing and formatting date values. This can be any value
+     * @param non-empty-string|null $timeZone The timezone to use for parsing and formatting date values. This can be any value
      * that may be passed to
      * [date_default_timezone_set()](https://www.php.net/manual/function.date-default-timezone-set.php)> e.g. `UTC`,
      * `Europe/Berlin` or `America/Chicago`. Refer to the
@@ -85,8 +85,8 @@ final class Date extends BaseDate
      *
      * @param string|null $messageFormat Date format that is used in error messages.
      *
-     * @param int|null $messageDateType One of the `IntlDateFormatter` constants that used determines date format for
-     * error messages used when {@see $messageFormat} is not set.
+     * @param IntlDateFormatterFormat|null $messageDateType One of the `IntlDateFormatter` constants that used
+     * determines date format for error messages used when {@see $messageFormat} is not set.
      *
      * @param string|null $incorrectInputMessage A message used when the validated value is not valid date. You may use
      * the following placeholders in the message:
@@ -104,19 +104,13 @@ final class Date extends BaseDate
      *    - `{value}`: the validated date.
      *    - `{limit}`: expected maximum date.
      *
-     * @param mixed|null $skipOnEmpty Whether to skip this rule if the value validated is empty.
+     * @param SkipOnEmptyValue $skipOnEmpty Whether to skip this rule if the value validated is empty.
      * See {@see SkipOnEmptyInterface}.
      *
      * @param bool $skipOnError Whether to skip this rule if any of the previous rules gave an error.
      * See {@see SkipOnErrorInterface}.
      *
-     * @param Closure|null $when A callable to define a condition for applying the rule. See {@see WhenInterface}.
-     *
-     * @psalm-param non-empty-string|null $timeZone
-     * @psalm-param IntlDateFormatterFormat|null $dateType
-     * @psalm-param IntlDateFormatterFormat|null $messageDateType
-     * @psalm-param SkipOnEmptyValue $skipOnEmpty
-     * @psalm-param WhenType $when
+     * @param WhenType $when A callable to define a condition for applying the rule. See {@see WhenInterface}.
      */
     public function __construct(
         ?string $format = null,
@@ -151,7 +145,7 @@ final class Date extends BaseDate
     }
 
     /**
-     * @psalm-return IntlDateFormatterFormat|null
+     * @return IntlDateFormatterFormat|null
      */
     public function getDateType(): ?int
     {
@@ -159,7 +153,7 @@ final class Date extends BaseDate
     }
 
     /**
-     * @psalm-return IntlDateFormatterFormat|null
+     * @return IntlDateFormatterFormat|null
      */
     public function getMessageDateType(): ?int
     {

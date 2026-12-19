@@ -29,6 +29,8 @@ use const PHP_FLOAT_EPSILON;
  * @see LessThanOrEqual
  * @see Compare
  * @see NotEqual
+ *
+ * @phpstan-import-type CompareOperator from AbstractCompare
  */
 final class CompareHandler implements RuleHandlerInterface
 {
@@ -85,10 +87,8 @@ final class CompareHandler implements RuleHandlerInterface
     /**
      * Checks whether the validated value has correct type depending on selected {@see AbstractCompare::$type}.
      *
-     * @param string $type The type of the values being compared ({@see AbstractCompare::$type}).
-     *
-     * @psalm-param CompareType::ORIGINAL | CompareType::STRING | CompareType::NUMBER $type
-     *
+     * @param CompareType::ORIGINAL | CompareType::STRING | CompareType::NUMBER $type The type of the values being
+     * compared ({@see AbstractCompare::$type}).
      * @param mixed $value The validated value.
      *
      * @return bool `true` if value is correct and `false` otherwise.
@@ -103,6 +103,8 @@ final class CompareHandler implements RuleHandlerInterface
      * and {@see CompareType::STRING}.
      *
      * @param mixed $value The Validated value.
+     *
+     * @phpstan-assert-if-true null|scalar|Stringable|DateTimeInterface $value
      *
      * @return bool `true` if value is allowed and `false` otherwise.
      */
@@ -141,11 +143,9 @@ final class CompareHandler implements RuleHandlerInterface
     /**
      * Compares two values according to the specified type and operator.
      *
-     * @param string $operator The comparison operator. One of `==`, `===`, `!=`, `!==`, `>`, `>=`, `<`, `<=`.
-     * @param string $type The type of the values being compared ({@see AbstractCompare::$type}).
-     *
-     * @psalm-param CompareType::ORIGINAL | CompareType::STRING | CompareType::NUMBER $type
-     *
+     * @param CompareType::ORIGINAL | CompareType::STRING | CompareType::NUMBER $type The type of the values being
+     * compared ({@see AbstractCompare::$type}).
+     * @param CompareOperator $operator The comparison operator. One of `==`, `===`, `!=`, `!==`, `>`, `>=`, `<`, `<=`.
      * @param mixed $value The validated value.
      * @param mixed $targetValue "Target" value set in rule options.
      *
@@ -180,9 +180,8 @@ final class CompareHandler implements RuleHandlerInterface
      * Checks whether a validated value equals to "target" value. For types other than {@see CompareType::ORIGINAL},
      * handles strict comparison before type casting and takes edge cases for float numbers into account.
      *
-     * @param string $type The type of the values being compared ({@see AbstractCompare::$type}).
-     *
-     * @psalm-param CompareType::ORIGINAL | CompareType::STRING | CompareType::NUMBER $type
+     * @param CompareType::ORIGINAL | CompareType::STRING | CompareType::NUMBER $type The type of the values being
+     * compared ({@see AbstractCompare::$type}).
      *
      * @param mixed $value The validated value.
      * @param mixed $targetValue "Target" value set in rule options.
@@ -229,9 +228,8 @@ final class CompareHandler implements RuleHandlerInterface
     /**
      * Normalizes compared value depending on selected {@see AbstractCompare::$type}.
      *
-     * @param string $type The type of the values being compared ({@see AbstractCompare::$type}).
-     *
-     * @psalm-param CompareType::ORIGINAL | CompareType::STRING | CompareType::NUMBER $type
+     * @param CompareType::ORIGINAL | CompareType::STRING | CompareType::NUMBER $type The type of the values being
+     * compared ({@see AbstractCompare::$type}).
      *
      * @param mixed $value One of the compared values. Both validated and target value can be used.
      *
@@ -262,6 +260,7 @@ final class CompareHandler implements RuleHandlerInterface
             $number = $number->format('U');
         }
 
+        /** @phpstan-ignore cast.double */
         return (float) $number;
     }
 
@@ -279,6 +278,7 @@ final class CompareHandler implements RuleHandlerInterface
             $string = $string->format('U');
         }
 
+        /** @phpstan-ignore cast.string */
         return (string) $string;
     }
 }

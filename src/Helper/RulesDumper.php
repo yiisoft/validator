@@ -62,9 +62,9 @@ final class RulesDumper
      * ],
      * ```
      *
-     * @param iterable $rules Arrays of rule objects indexed by properties.
+     * @param iterable<mixed> $rules Arrays of rule objects indexed by properties.
      *
-     * @return array Array of rule names and corresponding settings indexed by properties.
+     * @return mixed[][] Array of rule names and corresponding settings indexed by properties.
      */
     public static function asArray(iterable $rules): array
     {
@@ -74,17 +74,13 @@ final class RulesDumper
     /**
      * Converts rule objects to arrays of rule names and corresponding settings.
      *
-     * @param iterable $rules Arrays of rule objects indexed by properties.
+     * @param iterable<mixed> $rules Arrays of rule objects indexed by properties.
      *
-     * @return array Array of rule names and corresponding settings indexed by properties.
+     * @return mixed[][] Array of rule names and corresponding settings indexed by properties.
      */
     private static function fetchOptions(iterable $rules): array
     {
         $result = [];
-        /**
-         * @var mixed $property
-         * @var mixed $rule
-         */
         foreach ($rules as $property => $rule) {
             if (!is_int($property) && !is_string($property)) {
                 $message = sprintf(

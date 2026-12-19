@@ -42,9 +42,9 @@ use Yiisoft\Validator\WhenInterface;
  *
  * @see TimeHandler
  *
- * @psalm-import-type IntlDateFormatterFormat from BaseDate
- * @psalm-import-type SkipOnEmptyValue from SkipOnEmptyInterface
- * @psalm-import-type WhenType from WhenInterface
+ * @phpstan-import-type IntlDateFormatterFormat from BaseDate
+ * @phpstan-import-type SkipOnEmptyValue from SkipOnEmptyInterface
+ * @phpstan-import-type WhenType from WhenInterface
  */
 #[Attribute(Attribute::TARGET_PROPERTY | Attribute::IS_REPEATABLE)]
 final class Time extends BaseDate
@@ -65,10 +65,10 @@ final class Time extends BaseDate
      * 'php:H:i' // time in PHP format
      * ```
      *
-     * @param int|null $timeType Format of the time determined by one of the `IntlDateFormatter` constants. It is used
-     * when {@see $format} is not set.
+     * @param IntlDateFormatterFormat|null $timeType Format of the time determined by one of the `IntlDateFormatter`
+     * constants. It is used when {@see $format} is not set.
      *
-     * @param string|null $timeZone The timezone to use for parsing and formatting date values. This can be any value
+     * @param non-empty-string|null $timeZone The timezone to use for parsing and formatting date values. This can be any value
      * that may be passed to
      * [date_default_timezone_set()](https://www.php.net/manual/function.date-default-timezone-set.php)> e.g. `UTC`,
      * `Europe/Berlin` or `America/Chicago`. Refer to the
@@ -85,8 +85,8 @@ final class Time extends BaseDate
      *
      * @param string|null $messageFormat Format of time that is used in error messages.
      *
-     * @param int|null $messageTimeType One of the `IntlDateFormatter` constants that used determines time format for
-     * error messages used when {@see $messageFormat} is not set.
+     * @param IntlDateFormatterFormat|null $messageTimeType One of the `IntlDateFormatter` constants that used
+     * determines time format for error messages used when {@see $messageFormat} is not set.
      *
      * @param string|null $incorrectInputMessage A message used when the validated value is not valid time. You may use
      * the following placeholders in the message:
@@ -104,19 +104,13 @@ final class Time extends BaseDate
      *  - `{value}`: the validated time.
      *  - `{limit}`: expected maximum time.
      *
-     * @param mixed|null $skipOnEmpty Whether to skip this rule if the value validated is empty.
+     * @param SkipOnEmptyValue $skipOnEmpty Whether to skip this rule if the value validated is empty.
      * See {@see SkipOnEmptyInterface}.
      *
      * @param bool $skipOnError Whether to skip this rule if any of the previous rules gave an error.
      * See {@see SkipOnErrorInterface}.
      *
-     * @param Closure|null $when A callable to define a condition for applying the rule. See {@see WhenInterface}.
-     *
-     * @psalm-param non-empty-string|null $timeZone
-     * @psalm-param IntlDateFormatterFormat|null $timeType
-     * @psalm-param IntlDateFormatterFormat|null $messageTimeType
-     * @psalm-param SkipOnEmptyValue $skipOnEmpty
-     * @psalm-param WhenType $when
+     * @param WhenType $when A callable to define a condition for applying the rule. See {@see WhenInterface}.
      */
     public function __construct(
         ?string $format = null,
@@ -151,7 +145,7 @@ final class Time extends BaseDate
     }
 
     /**
-     * @psalm-return IntlDateFormatterFormat|null
+     * @return IntlDateFormatterFormat|null
      */
     public function getTimeType(): ?int
     {
@@ -159,7 +153,7 @@ final class Time extends BaseDate
     }
 
     /**
-     * @psalm-return IntlDateFormatterFormat|null
+     * @return IntlDateFormatterFormat|null
      */
     public function getMessageTimeType(): ?int
     {

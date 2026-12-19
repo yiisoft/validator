@@ -48,9 +48,6 @@ final class SingleValueDataSet implements DataWrapperInterface
         return null;
     }
 
-    /**
-     * Returns the validated data as array.
-     */
     public function getData(): ?array
     {
         return null;

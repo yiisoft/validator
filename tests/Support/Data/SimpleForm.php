@@ -19,7 +19,7 @@ final class SimpleForm implements RulesProviderInterface, PropertyTranslatorProv
     ) {}
 
     /**
-     * @psalm-return array<string, string>
+     * @return array<string, string>
      */
     public function getPropertyLabels(): array
     {

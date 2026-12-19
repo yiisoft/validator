@@ -153,7 +153,7 @@ use function is_iterable;
  *
  * @link https://www.php.net/manual/en/language.attributes.overview.php
  *
- * @psalm-import-type RawRulesMap from ValidatorInterface
+ * @phpstan-import-type RawRulesMap from ValidatorInterface
  */
 final class ObjectDataSet implements
     RulesProviderInterface,
@@ -176,12 +176,10 @@ final class ObjectDataSet implements
     private readonly ObjectParser $parser;
 
     /**
-     * @param int $propertyVisibility Visibility levels the properties with rules / data must have. For example: public
-     * and protected only, this means that the rest (private ones) will be skipped. Defaults to all visibility levels
-     * (public, protected and private).
+     * @param int-mask-of<ReflectionProperty::IS_*> $propertyVisibility Visibility levels the properties with rules /
+     * data must have. For example: public and protected only, this means that the rest (private ones) will be skipped.
+     * Defaults to all visibility levels (public, protected and private).
      * @param bool $useCache Whether to use cache for data and attribute methods (partially) and rules (completely).
-     *
-     * @psalm-param int-mask-of<ReflectionProperty::IS_*> $propertyVisibility
      */
     public function __construct(
         /**
@@ -209,9 +207,7 @@ final class ObjectDataSet implements
      * PHP attributes, so, when used together, all rules will be merged, but rules from PHP attributes will be applied
      * first.
      *
-     * @return iterable The resulting rules is an array with the following structure:
-     *
-     * @psalm-return RawRulesMap
+     * @return RawRulesMap The resulting rules is an array with the following structure:
      *
      * ```php
      * [
@@ -245,7 +241,7 @@ final class ObjectDataSet implements
             }
 
             /**
-             * @psalm-var list<RuleInterface> $value If `$key` is string, then `$value` is array of rules
+             * @var list<RuleInterface> $value If `$key` is string, then `$value` is array of rules
              * @see ObjectParser::getRules()
              */
 
@@ -259,6 +255,7 @@ final class ObjectDataSet implements
                 : [...$value, $rules[$key]];
         }
 
+        /** @phpstan-ignore return.type */
         return $rules;
     }
 
@@ -302,13 +299,6 @@ final class ObjectDataSet implements
         return $this->parser->hasProperty($property);
     }
 
-    /**
-     * Returns the validated data as array.
-     *
-     * @return array|null Result of object {@see DataSetInterface::getData()} method, if it was implemented
-     * {@see DataSetInterface}, otherwise returns the validated data as an associative array - a mapping between
-     * property names and their values.
-     */
     public function getData(): ?array
     {
         if ($this->dataSetProvided) {

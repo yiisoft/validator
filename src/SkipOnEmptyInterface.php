@@ -16,19 +16,17 @@ use Yiisoft\Validator\Rule\Trait\SkipOnEmptyTrait;
  * The package ships with {@see SkipOnEmptyTrait} which already implements that interface. All you have to do is include
  * it in the rule class along with the interface.
  *
- * @psalm-type SkipOnEmptyCallable = callable(mixed $value, bool $isPropertyMissing): bool
- * @psalm-type SkipOnEmptyValue = SkipOnEmptyCallable|bool|null
+ * @phpstan-type SkipOnEmptyCallable = callable(mixed $value, bool $isPropertyMissing): bool
+ * @phpstan-type SkipOnEmptyValue = SkipOnEmptyCallable|bool|null
  */
 interface SkipOnEmptyInterface
 {
     /**
      * Changes current "skip on empty" value. Must be immutable.
      *
-     * @param bool|callable|null $value A new value.
+     * @param SkipOnEmptyValue $value A new value.
      *
      * @return $this The new instance of a rule with a changed value.
-     *
-     * @psalm-param SkipOnEmptyValue $value
      */
     public function skipOnEmpty(bool|callable|null $value): static;
 
@@ -38,7 +36,7 @@ interface SkipOnEmptyInterface
      * During pre-validation phase it will be normalized to an "empty condition" - a callable identifying when and which
      * values exactly must be considered as empty for corresponding rules to be skipped or not skipped at all.
      *
-     * @return bool|callable|null A raw non-normalized value:
+     * @return SkipOnEmptyValue A raw non-normalized value:
      *
      * - `null` - a {@see Validator::$defaultSkipOnEmptyCondition} is used. If it's `null` there too, it's equivalent to
      * `false` (see below).
@@ -74,8 +72,6 @@ interface SkipOnEmptyInterface
      *     }
      * }
      * ```
-     *
-     * @psalm-return SkipOnEmptyValue
      */
     public function getSkipOnEmpty(): bool|callable|null;
 }

@@ -14,8 +14,8 @@ use Yiisoft\Validator\SkipOnEmptyInterface;
  *
  * @internal
  *
- * @psalm-import-type SkipOnEmptyCallable from SkipOnEmptyInterface
- * @psalm-import-type SkipOnEmptyValue from SkipOnEmptyInterface
+ * @phpstan-import-type SkipOnEmptyCallable from SkipOnEmptyInterface
+ * @phpstan-import-type SkipOnEmptyValue from SkipOnEmptyInterface
  */
 final class SkipOnEmptyNormalizer
 {
@@ -27,12 +27,9 @@ final class SkipOnEmptyNormalizer
      * - A callable is left as is.
      * - Other types are rejected causing the exception.
      *
-     * @param bool|callable|null $skipOnEmpty Raw "skip on empty" value of any type.
+     * @param SkipOnEmptyValue $skipOnEmpty Raw "skip on empty" value of any type.
      *
-     * @return callable An empty condition as a callable.
-     *
-     * @psalm-param SkipOnEmptyValue $skipOnEmpty
-     * @psalm-return SkipOnEmptyCallable
+     * @return SkipOnEmptyCallable An empty condition as a callable.
      */
     public static function normalize(bool|callable|null $skipOnEmpty): callable
     {

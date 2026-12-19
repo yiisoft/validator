@@ -23,14 +23,14 @@ use function is_string;
  * @see DateTime
  * @see Time
  *
- * @psalm-import-type IntlDateFormatterFormat from BaseDate
+ * @phpstan-import-type IntlDateFormatterFormat from BaseDate
  */
 abstract class BaseDateHandler implements RuleHandlerInterface
 {
     /**
-     * @psalm-param IntlDateFormatterFormat $dateType
-     * @psalm-param IntlDateFormatterFormat $timeType
-     * @psalm-param non-empty-string|null $timeZone
+     * @param IntlDateFormatterFormat $dateType
+     * @param IntlDateFormatterFormat $timeType
+     * @param non-empty-string|null $timeZone
      */
     public function __construct(
         private readonly int $dateType,
@@ -168,8 +168,8 @@ abstract class BaseDateHandler implements RuleHandlerInterface
     }
 
     /**
-     * @psalm-param IntlDateFormatterFormat $dateType
-     * @psalm-param IntlDateFormatterFormat $timeType
+     * @param IntlDateFormatterFormat $dateType
+     * @param IntlDateFormatterFormat $timeType
      */
     private function prepareValueWithIntlFormat(
         string $value,
@@ -207,6 +207,7 @@ abstract class BaseDateHandler implements RuleHandlerInterface
             $timeZone,
         );
 
+        /** @phpstan-ignore return.type (IntlDateFormatter::format() never returns false for DateTimeInterface) */
         return $formatter->format($date);
     }
 
@@ -236,7 +237,7 @@ abstract class BaseDateHandler implements RuleHandlerInterface
     }
 
     /**
-     * @psalm-return IntlDateFormatterFormat
+     * @return IntlDateFormatterFormat
      */
     private function getDateTypeFromRule(Date|DateTime|Time $rule): int
     {
@@ -246,7 +247,7 @@ abstract class BaseDateHandler implements RuleHandlerInterface
     }
 
     /**
-     * @psalm-return IntlDateFormatterFormat
+     * @return IntlDateFormatterFormat
      */
     private function getTimeTypeFromRule(Date|DateTime|Time $rule): int
     {
@@ -256,7 +257,7 @@ abstract class BaseDateHandler implements RuleHandlerInterface
     }
 
     /**
-     * @psalm-return IntlDateFormatterFormat|null
+     * @return IntlDateFormatterFormat|null
      */
     private function getMessageDateTypeFromRule(Date|DateTime|Time $rule): ?int
     {
@@ -264,7 +265,7 @@ abstract class BaseDateHandler implements RuleHandlerInterface
     }
 
     /**
-     * @psalm-return IntlDateFormatterFormat|null
+     * @return IntlDateFormatterFormat|null
      */
     private function getMessageTimeTypeFromRule(Date|DateTime|Time $rule): ?int
     {

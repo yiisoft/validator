@@ -13,14 +13,14 @@ use Closure;
  * The package ships with {@see WhenTrait} which already implements that interface. All you have to do is include it in
  * the rule class along with the interface.
  *
- * @psalm-type WhenType = null|Closure(mixed, ValidationContext):bool
+ * @phpstan-type WhenType = null|Closure(mixed, ValidationContext):bool
  */
 interface WhenInterface
 {
     /**
      * Changes current "when" value. Must be immutable.
      *
-     * @psalm-param WhenType $value A new value:
+     * @param WhenType $value A new value:
      *
      * - `null` - always apply the validation.
      * - `callable` - apply the validation depending on a return value: `true` - apply, `false` - do not apply.
@@ -48,7 +48,7 @@ interface WhenInterface
     /**
      * Returns current "when" value.
      *
-     * @psalm-return WhenType Current value:
+     * @return WhenType Current value:
      *
      * - `null` - always apply the validation.
      * - `callable` - apply the validation depending on a return value: `true` - apply, `false` - do not apply.

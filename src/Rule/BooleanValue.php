@@ -27,8 +27,8 @@ use Yiisoft\Validator\WhenInterface;
  *
  * @see BooleanValueHandler Corresponding handler performing the actual validation.
  *
- * @psalm-import-type SkipOnEmptyValue from SkipOnEmptyInterface
- * @psalm-import-type WhenType from WhenInterface
+ * @phpstan-import-type SkipOnEmptyValue from SkipOnEmptyInterface
+ * @phpstan-import-type WhenType from WhenInterface
  */
 #[Attribute(Attribute::TARGET_PROPERTY | Attribute::IS_REPEATABLE)]
 final class BooleanValue implements DumpedRuleInterface, SkipOnEmptyInterface, SkipOnErrorInterface, WhenInterface
@@ -73,14 +73,11 @@ final class BooleanValue implements DumpedRuleInterface, SkipOnEmptyInterface, S
      * - `{true}`: the value set in {@see $trueValue} option.
      * - `{false}`: the value set in {@see $falseValue} option.
      * - `{value}`: the value being validated.
-     * @param bool|callable|null $skipOnEmpty Whether to skip this rule if the validated value is empty / not passed.
+     * @param SkipOnEmptyValue $skipOnEmpty Whether to skip this rule if the validated value is empty / not passed.
      * See {@see SkipOnEmptyInterface}.
      * @param bool $skipOnError Whether to skip this rule if any of the previous rules gave an error. See
      * {@see SkipOnErrorInterface}.
-     * @param Closure|null $when A callable to define a condition for applying the rule. See {@see WhenInterface}.
-     *
-     * @psalm-param SkipOnEmptyValue $skipOnEmpty
-     * @psalm-param WhenType $when
+     * @param WhenType $when A callable to define a condition for applying the rule. See {@see WhenInterface}.
      */
     public function __construct(
         private int|float|string|bool $trueValue = '1',

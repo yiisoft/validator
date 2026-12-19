@@ -7,13 +7,13 @@ namespace Yiisoft\Validator\Rule\Date;
 use IntlDateFormatter;
 
 /**
- * @psalm-import-type IntlDateFormatterFormat from BaseDate
+ * @phpstan-import-type IntlDateFormatterFormat from BaseDate
  */
 final class TimeHandler extends BaseDateHandler
 {
     /**
-     * @psalm-param IntlDateFormatterFormat $timeType
-     * @psalm-param non-empty-string|null $timeZone
+     * @param IntlDateFormatterFormat $timeType
+     * @param non-empty-string|null $timeZone
      */
     public function __construct(
         int $timeType = IntlDateFormatter::SHORT,

@@ -25,7 +25,7 @@ trait SkipOnErrorTrait
      * @param bool $value A new value. `true` means to skip the current rule when the previous one errored and `false` -
      * do not skip.
      *
-     * @return $this The new instance with a changed value.
+     * @return static The new instance with a changed value.
      */
     public function skipOnError(bool $value): static
     {

@@ -36,11 +36,6 @@ trait CountableLimitHandlerTrait
             throw new InvalidArgumentException('$rule must implement both LimitInterface and RuleInterface.');
         }
 
-        /**
-         * @var CountableLimitTrait|RuleInterface $rule
-         *
-         * @psalm-ignore-var
-         */
         if ($rule->getExactly() !== null && $number !== $rule->getExactly()) {
             $result->addError($rule->getNotExactlyMessage(), [
                 'exactly' => $rule->getExactly(),

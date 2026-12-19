@@ -22,8 +22,8 @@ use Yiisoft\Validator\WhenInterface;
  *
  * @see StringValueHandler
  *
- * @psalm-import-type SkipOnEmptyValue from SkipOnEmptyInterface
- * @psalm-import-type WhenType from WhenInterface
+ * @phpstan-import-type SkipOnEmptyValue from SkipOnEmptyInterface
+ * @phpstan-import-type WhenType from WhenInterface
  */
 #[Attribute(Attribute::TARGET_PROPERTY | Attribute::IS_REPEATABLE)]
 final class StringValue implements
@@ -43,15 +43,12 @@ final class StringValue implements
      *
      * - `{property}`: the translated label of the property being validated.
      * - `{type}`: the type of the value being validated.
-     * @param bool|callable|null $skipOnEmpty Whether to skip this rule if the value validated is empty.
+     * @param SkipOnEmptyValue $skipOnEmpty Whether to skip this rule if the value validated is empty.
      * See {@see SkipOnEmptyInterface}.
      * @param bool $skipOnError Whether to skip this rule if any of the previous rules gave an error.
      * See {@see SkipOnErrorInterface}.
-     * @param Closure|null $when A callable to define a condition for applying the rule.
+     * @param WhenType $when A callable to define a condition for applying the rule.
      * See {@see WhenInterface}.
-     *
-     * @psalm-param SkipOnEmptyValue $skipOnEmpty
-     * @psalm-param WhenType $when
      */
     public function __construct(
         private string $message = '{Property} must be a string.',

@@ -94,11 +94,11 @@ use function is_callable;
  *
  * @see NestedHandler Corresponding handler performing the actual validation.
  *
- * @psalm-import-type SkipOnEmptyValue from SkipOnEmptyInterface
- * @psalm-import-type WhenType from WhenInterface
+ * @phpstan-import-type SkipOnEmptyValue from SkipOnEmptyInterface
+ * @phpstan-import-type WhenType from WhenInterface
  *
- * @psalm-type RawNestedRulesArray = array<array<RuleInterface>|RuleInterface>
- * @psalm-type NormalizedNestedRulesArray = array<list<RuleInterface>|RuleInterface>
+ * @phpstan-type RawNestedRulesArray = array<RawNestedRulesArray|RuleInterface>
+ * @phpstan-type NormalizedNestedRulesArray = array<list<RuleInterface>|RuleInterface>
  */
 #[Attribute(Attribute::TARGET_CLASS | Attribute::TARGET_PROPERTY | Attribute::IS_REPEATABLE)]
 final class Nested implements
@@ -124,16 +124,14 @@ final class Nested implements
     private const EACH_SHORTCUT = '*';
 
     /**
-     * @var array|null A set of ready to use rule instances. The 1st level is always
+     * @var NormalizedNestedRulesArray|null A set of ready to use rule instances. The 1st level is always
      * an array of rules, the 2nd level is either a list of rules or a single rule.
-     *
-     * @psalm-var NormalizedNestedRulesArray|null
      */
     private ?array $rules;
 
     /**
-     * @param iterable|object|string|null $rules Rules for validating nested structure. The following types are
-     * supported:
+     * @param iterable<mixed>|object|class-string|null $rules Rules for validating nested structure. The
+     * following types are supported:
      *
      * - Array or object implementing {@see Traversable} interface containing rules. Either iterables containing
      * {@see RuleInterface} implementations or a single rule instances are expected. All iterables regardless of the
@@ -143,23 +141,17 @@ final class Nested implements
      * - `null` if validated value is an object. It can either implement {@see RulesProviderInterface} or contain rules
      * declared via PHP attributes.
      *
-     * @psalm-param iterable|object|class-string|null $rules
+     * @param int-mask-of<ReflectionProperty::IS_*> $validatedObjectPropertyVisibility Visibility levels to use for
+     * parsed properties when validated value is an object providing rules / data. For example: public and protected
+     * only, this means that the rest (private ones) will be skipped. Defaults to all visibility levels (public,
+     * protected and private). See {@see ObjectDataSet} for details on providing rules / data in validated object and
+     * {@see ObjectParser} for overview how parsing works.
      *
-     * @param int $validatedObjectPropertyVisibility Visibility levels to use for parsed properties when validated value
-     * is an object providing rules / data. For example: public and protected only, this means that the rest (private
-     * ones) will be skipped. Defaults to all visibility levels (public, protected and private). See
-     * {@see ObjectDataSet} for details on providing rules / data in validated object and {@see ObjectParser} for
-     * overview how parsing works.
-     *
-     * @psalm-param int-mask-of<ReflectionProperty::IS_*> $validatedObjectPropertyVisibility
-     *
-     * @param int $rulesSourceClassPropertyVisibility Visibility levels to use for parsed properties when {@see $rules}
-     * source is a name of the class providing rules. For example: public and protected only, this means that the rest
-     * (private ones) will be skipped. Defaults to all visibility levels (public, protected and private). See
-     * {@see ObjectDataSet} for details on providing rules via class and {@see ObjectParser} for overview how parsing
-     * works.
-     *
-     * @psalm-param int-mask-of<ReflectionProperty::IS_*> $rulesSourceClassPropertyVisibility
+     * @param int-mask-of<ReflectionProperty::IS_*> $rulesSourceClassPropertyVisibility Visibility levels to use for
+     * parsed properties when {@see $rules} source is a name of the class providing rules. For example: public and
+     * protected only, this means that the rest (private ones) will be skipped. Defaults to all visibility levels
+     * (public, protected and private). See {@see ObjectDataSet} for details on providing rules via class and
+     * {@see ObjectParser} for overview how parsing works.
      *
      * @param string $noRulesWithNoObjectMessage Error message used when validation fails because the validated value is
      * not an object and the rules were not explicitly specified via {@see $rules}:
@@ -197,15 +189,12 @@ final class Nested implements
      * supported. Can be disabled if they are not used to prevent additional checks and improve performance.
      * @param bool $propagateOptions Whether the propagation of options is enabled (see
      * {@see PropagateOptionsHelper::propagate()} for supported options and requirements). Disabled by default.
-     * @param bool|callable|null $skipOnEmpty Whether to skip this `Nested` rule with all defined {@see $rules} if the
+     * @param SkipOnEmptyValue $skipOnEmpty Whether to skip this `Nested` rule with all defined {@see $rules} if the
      * validated value is empty / not passed. See {@see SkipOnEmptyInterface}.
      * @param bool $skipOnError Whether to skip this `Nested` rule with all defined {@see $rules} if any of the previous
      * rules gave an error. See {@see SkipOnErrorInterface}.
-     * @param Closure|null $when A callable to define a condition for applying this `Nested` rule with all defined
+     * @param WhenType $when A callable to define a condition for applying this `Nested` rule with all defined
      * {@see $rules}. See {@see WhenInterface}.
-     *
-     * @psalm-param SkipOnEmptyValue $skipOnEmpty
-     * @psalm-param WhenType $when
      */
     public function __construct(
         iterable|object|string|null $rules = null,
@@ -240,9 +229,8 @@ final class Nested implements
     /**
      * Gets a set of rules for running the validation.
      *
-     * @return array|null A set of rules. `null` means the rules are expected to be provided with a validated value.
-     *
-     * @psalm-return NormalizedNestedRulesArray
+     * @return NormalizedNestedRulesArray|null A set of rules. `null` means the rules are expected to be provided with
+     * a validated value.
      */
     public function getRules(): ?array
     {
@@ -253,9 +241,7 @@ final class Nested implements
      * Gets visibility levels to use for parsed properties when validated value is an object providing rules / data.
      * Defaults to all visibility levels (public, protected and private)
      *
-     * @return int A number representing visibility levels.
-     *
-     * @psalm-return int-mask-of<ReflectionProperty::IS_*>
+     * @return int-mask-of<ReflectionProperty::IS_*> A number representing visibility levels.
      *
      * @see $validatedObjectPropertyVisibility
      */
@@ -337,7 +323,7 @@ final class Nested implements
         $rules = [];
         foreach ($this->rules as $attributeRulesIndex => $attributeRules) {
             $rules[$attributeRulesIndex] = is_iterable($attributeRules)
-                ? PropagateOptionsHelper::propagate($this, $attributeRules)
+                ? PropagateOptionsHelper::propagate($this, $attributeRules) // @phpstan-ignore argument.type
                 : PropagateOptionsHelper::propagateToRule($this, $attributeRules);
         }
 
@@ -410,7 +396,7 @@ final class Nested implements
      * Prepares raw rules passed in the constructor for usage in handler. As a result, {@see $rules} property will
      * contain ready to use rules.
      *
-     * @param iterable|object|string|null $source Raw rules passed in the constructor.
+     * @param iterable<mixed>|object|class-string|null $source Raw rules passed in the constructor.
      *
      * @throws InvalidArgumentException When rules' source has wrong type.
      * @throws InvalidArgumentException When source contains items that are not rules.
@@ -479,13 +465,9 @@ final class Nested implements
      * ],
      * ```
      *
-     * @param array $rawRules Raw rules array which keys need to be flattened.
+     * @param RawNestedRulesArray $rawRules Raw rules array which keys need to be flattened.
      *
-     * @psalm-param RawNestedRulesArray $rawRules
-     *
-     * @param array $resultRules Result rules array with flattened keys passed by reference.
-     *
-     * @psalm-param NormalizedNestedRulesArray $resultRules
+     * @param NormalizedNestedRulesArray $resultRules Result rules array with flattened keys passed by reference.
      *
      * @param string|null $baseValuePath Base value path string. Can be a single key or multiple keys joined with
      * {@see SEPARATOR}. `null` is used for the first call.
@@ -507,7 +489,7 @@ final class Nested implements
             if ($key === null) {
                 $resultRules[] = $validationRules;
             } else {
-                /** @psalm-suppress UndefinedInterfaceMethod */
+                /** @phpstan-ignore offsetAccess.nonOffsetAccessible */
                 $resultRules[$key][] = $validationRules;
             }
         }
@@ -517,20 +499,21 @@ final class Nested implements
      * Recursively checks that every item of source iterable is a valid rule instance ({@see RuleInterface}). As a
      * result, all iterables will be converted to arrays at the end, while single rules will be kept as is.
      *
-     * @param iterable $rules Source iterable that will be checked and converted to array (so it's passed by reference).
+     * @param iterable<mixed> $rules Source iterable that will be checked and converted to array (so it's passed by
+     * reference).
      *
-     * @psalm-param-out RawNestedRulesArray $rules
+     * @phpstan-param-out RawNestedRulesArray $rules
      *
      * @throws InvalidArgumentException When iterable contains items that are not rules.
-     *
-     * @psalm-suppress ReferenceConstraintViolation
      */
     private static function ensureArrayHasRules(iterable &$rules): void
     {
         if ($rules instanceof Traversable) {
+            /** @phpstan-ignore paramOut.type */
             $rules = iterator_to_array($rules);
         }
 
+        /** @phpstan-ignore paramOut.type */
         foreach ($rules as &$rule) {
             if (is_callable($rule)) {
                 $rule = new Callback($rule);
@@ -551,9 +534,7 @@ final class Nested implements
     /**
      * Converts rules defined with {@see EACH_SHORTCUT} to separate `Nested` and `Each` rules.
      *
-     * @oaram array $rules Rules array for replacing {@see EACH_SHORTCUT} passed by reference.
-     *
-     * @psalm-param RawNestedRulesArray $rules
+     * @param RawNestedRulesArray $rules Rules array for replacing {@see EACH_SHORTCUT} passed by reference.
      */
     private function handleEachShortcut(array &$rules): void
     {

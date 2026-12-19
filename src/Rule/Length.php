@@ -23,8 +23,8 @@ use Yiisoft\Validator\WhenInterface;
  *
  * @see LengthHandler
  *
- * @psalm-import-type SkipOnEmptyValue from SkipOnEmptyInterface
- * @psalm-import-type WhenType from WhenInterface
+ * @phpstan-import-type SkipOnEmptyValue from SkipOnEmptyInterface
+ * @phpstan-import-type WhenType from WhenInterface
  */
 #[Attribute(Attribute::TARGET_PROPERTY | Attribute::IS_REPEATABLE)]
 final class Length implements
@@ -75,15 +75,12 @@ final class Length implements
      * - `{number}`: actual number of items.
      * @param string $encoding The encoding of the string value to be validated (e.g. 'UTF-8').
      * If this property is not set, application wide encoding will be used.
-     * @param bool|callable|null $skipOnEmpty Whether to skip this rule if the value validated is empty.
+     * @param SkipOnEmptyValue $skipOnEmpty Whether to skip this rule if the value validated is empty.
      * See {@see SkipOnEmptyInterface}.
      * @param bool $skipOnError Whether to skip this rule if any of the previous rules gave an error.
      * See {@see SkipOnErrorInterface}.
-     * @param Closure|null $when A callable to define a condition for applying the rule.
+     * @param WhenType $when A callable to define a condition for applying the rule.
      * See {@see WhenInterface}.
-     *
-     * @psalm-param SkipOnEmptyValue $skipOnEmpty
-     * @psalm-param WhenType $when
      */
     public function __construct(
         ?int $exactly = null,

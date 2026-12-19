@@ -24,8 +24,8 @@ use function sprintf;
  *
  * @see CallbackHandler
  *
- * @psalm-import-type SkipOnEmptyValue from SkipOnEmptyInterface
- * @psalm-import-type WhenType from WhenInterface
+ * @phpstan-import-type SkipOnEmptyValue from SkipOnEmptyInterface
+ * @phpstan-import-type WhenType from WhenInterface
  */
 #[Attribute(Attribute::TARGET_CLASS | Attribute::TARGET_PROPERTY | Attribute::IS_REPEATABLE)]
 final class Callback implements
@@ -44,15 +44,12 @@ final class Callback implements
      * performs the validation. Mutually exclusive with {@see $method}.
      * @param string|null $method Name of a validated object method with the `function ($value, $rule, $context): Result`
      * signature that performs the validation. Mutually exclusive with {@see $callback}.
-     * @param bool|callable|null $skipOnEmpty Whether to skip this rule if the value validated is empty.
+     * @param SkipOnEmptyValue $skipOnEmpty Whether to skip this rule if the value validated is empty.
      * See {@see SkipOnEmptyInterface}.
      * @param bool $skipOnError Whether to skip this rule if any of the previous rules gave an error.
      * See {@see SkipOnErrorInterface}.
-     * @param Closure|null $when A callable to define a condition for applying the rule.
+     * @param WhenType $when A callable to define a condition for applying the rule.
      * See {@see WhenInterface}.
-     *
-     * @psalm-param SkipOnEmptyValue $skipOnEmpty
-     * @psalm-param WhenType $when
      *
      * @throws InvalidArgumentException When neither {@see $callback} nor {@see $method} is specified or
      * both are specified at the same time.
@@ -123,7 +120,6 @@ final class Callback implements
             );
         }
 
-        /** @psalm-suppress MixedMethodCall */
         $this->callback = Closure::bind(fn(mixed ...$args): mixed => $object->{$method}(...$args), $object, $object);
     }
 

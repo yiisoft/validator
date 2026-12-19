@@ -41,9 +41,8 @@ final class SimpleRuleHandlerContainer implements RuleHandlerResolverInterface
      */
     public function __construct(
         /**
-         * @var RuleHandlerInterface[] A storage of rule handlers' instances - a mapping where keys are strings (the
-         * rule handlers' class names by default) and values are corresponding rule handlers' instances.
-         * @psalm-var array<string, RuleHandlerInterface>
+         * @var array<string, RuleHandlerInterface> A storage of rule handlers' instances - a mapping where keys are
+         * strings (the rule handlers' class names by default) and values are corresponding rule handlers' instances.
          */
         private array $instances = [],
     ) {

@@ -116,20 +116,18 @@ use function sprintf;
  *
  * @link https://www.php.net/manual/en/language.attributes.overview.php
  *
- * @psalm-type RulesCacheItem = array{0:RuleInterface,1:Attribute::TARGET_*}
+ * @phpstan-type RulesCacheItem = array{0:RuleInterface,1:Attribute::TARGET_*}
  */
 final class ObjectParser
 {
     /**
-     * @var array A cache storage utilizing static class property:
+     * @var array<string, array<string, mixed>> A cache storage utilizing static class property:
      *
      * - The first nesting level is a mapping between cache keys (dynamically generated on instantiation) and item names
      * (one of: `rules`, `reflectionProperties`, `reflectionSource`).
      * - The second nesting level is a mapping between cache item names and their contents.
      *
      * Different properties' combinations of the same object are cached separately.
-     *
-     * @psalm-var array<string, array<string, mixed>>
      */
     #[ArrayShape([
         [
@@ -151,18 +149,14 @@ final class ObjectParser
      */
     public function __construct(
         /**
-         * @var object|string A source for parsing rules and data. Can be either a class name string or an
+         * @var class-string|object A source for parsing rules and data. Can be either a class name string or an
          * instance.
-         *
-         * @psalm-var class-string|object
          */
         private readonly string|object $source,
         /**
-         * @var int Visibility levels the parsed properties must have. For example: public and protected only, this
-         * means that the rest (private ones) will be skipped. Defaults to all visibility levels (public, protected and
-         * private).
-         *
-         * @psalm-var int-mask-of<ReflectionProperty::IS_*>
+         * @var int-mask-of<ReflectionProperty::IS_*> Visibility levels the parsed properties must have. For example:
+         * public and protected only, this means that the rest (private ones) will be skipped. Defaults to all
+         * visibility levels (public, protected and private).
          */
         private readonly int $propertyVisibility = ReflectionProperty::IS_PRIVATE
         | ReflectionProperty::IS_PROTECTED
@@ -208,7 +202,7 @@ final class ObjectParser
     public function getRules(): array
     {
         if ($this->hasCacheItem('rules')) {
-            /** @var array $rules */
+            /** @var array<int, RulesCacheItem>|array<string, list<RulesCacheItem>> $rules */
             $rules = $this->getCacheItem('rules');
             return $this->prepareRules($rules);
         }
@@ -228,7 +222,6 @@ final class ObjectParser
             // TODO: use Generator to collect attributes.
             $attributes = $property->getAttributes(RuleInterface::class, ReflectionAttribute::IS_INSTANCEOF);
             foreach ($attributes as $attribute) {
-                /** @psalm-suppress UndefinedInterfaceMethod */
                 $rules[$property->getName()][] = [$attribute->newInstance(), Attribute::TARGET_PROPERTY];
             }
         }
@@ -310,7 +303,7 @@ final class ObjectParser
      *
      * If a {@see $source} is a class name string, an empty array is always returned.
      *
-     * @return array A mapping between property names and their values.
+     * @return array<string, mixed> A mapping between property names and their values.
      */
     public function getData(): array
     {
@@ -323,7 +316,6 @@ final class ObjectParser
             if (!$property->isInitialized($this->source)) {
                 continue;
             }
-            /** @var mixed */
             $data[$name] = $property->getValue($this->source);
         }
 
@@ -375,13 +367,13 @@ final class ObjectParser
     /**
      * Returns Reflection of {@see $source}. Repetitive calls utilize cache if it's enabled in {@see $useCache}.
      *
-     * @return ReflectionClass|ReflectionObject Either a Reflection class or an object instance depending on what was
-     * provided in {@see $source}.
+     * @return ReflectionClass<object>|ReflectionObject Either a Reflection class or an object instance depending on
+     * what was provided in {@see $source}.
      */
     private function getReflectionSource(): ReflectionObject|ReflectionClass
     {
         if ($this->hasCacheItem('reflectionSource')) {
-            /** @var ReflectionClass|ReflectionObject */
+            /** @var ReflectionClass<object>|ReflectionObject */
             return $this->getCacheItem('reflectionSource');
         }
 
@@ -395,7 +387,8 @@ final class ObjectParser
     }
 
     /**
-     * @psalm-param array $source Raw rules containing additional metadata besides rule instances.
+     * @param array<int, RulesCacheItem>|array<string, list<RulesCacheItem>> $source Raw rules containing additional
+     * metadata besides rule instances.
      *
      * @return array<int, RuleInterface>|array<string, list<RuleInterface>> An array of rules ready to use for the
      * validation.
@@ -408,15 +401,14 @@ final class ObjectParser
          */
         foreach ($source as $key => $data) {
             if (is_int($key)) {
-                /** @psalm-var RulesCacheItem $data */
+                /** @var RulesCacheItem $data */
                 $rules[$key] = $this->prepareRule($data[0]);
             } else {
                 /**
-                 * @psalm-var list<RulesCacheItem> $data
-                 *
-                 * @psalm-suppress UndefinedInterfaceMethod
+                 * @var list<RulesCacheItem> $data
                  */
                 foreach ($data as $rule) {
+                    /** @phpstan-ignore offsetAccess.nonOffsetAccessible */
                     $rules[$key][] = $this->prepareRule($rule[0]);
                 }
             }
@@ -473,7 +465,6 @@ final class ObjectParser
         #[ExpectedValues(['rules', 'reflectionProperties', 'reflectionSource', 'labels'])]
         string $name,
     ): mixed {
-        /** @psalm-suppress PossiblyNullArrayOffset */
         return self::$cache[$this->cacheKey][$name];
     }
 
@@ -492,14 +483,13 @@ final class ObjectParser
             return;
         }
 
-        /** @psalm-suppress PossiblyNullArrayOffset, MixedAssignment */
         self::$cache[$this->cacheKey][$name] = $value;
     }
 
     /**
      * Whether the cache is enabled / can be used for a particular object.
      *
-     * @psalm-assert string $this->cacheKey
+     * @phpstan-assert-if-true !null $this->cacheKey
      *
      * @return bool `true` if the cache is enabled / can be used and `false` otherwise.
      */

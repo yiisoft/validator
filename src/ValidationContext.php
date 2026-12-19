@@ -12,7 +12,7 @@ use Yiisoft\Validator\Rule\StopOnError;
 /**
  * Validation context that might be taken into account when performing validation.
  *
- * @psalm-import-type RawRules from ValidatorInterface
+ * @phpstan-import-type RawRules from ValidatorInterface
  */
 final class ValidationContext
 {
@@ -72,7 +72,7 @@ final class ValidationContext
     private bool $isDataSetMissing = false;
 
     /**
-     * @param array $parameters Arbitrary parameters.
+     * @param array<string, mixed> $parameters Arbitrary parameters.
      * @param PropertyTranslatorInterface|null $propertyTranslator Optional property translator instance to use.
      * If `null` is provided, or it's not specified, a default translator passed through
      * {@see setContextDataOnce()} is used.
@@ -138,10 +138,8 @@ final class ValidationContext
      *
      * @param mixed $data Data set to validate. If {@see RulesProviderInterface} instance provided and rules are
      * not specified explicitly, they are read from the {@see RulesProviderInterface::getRules()}.
-     * @param callable|iterable|object|string|null $rules Rules to apply. If specified, rules are not read from data set
+     * @param RawRules|null $rules Rules to apply. If specified, rules are not read from data set
      * even if it is an instance of {@see RulesProviderInterface}.
-     *
-     * @psalm-param RawRules|null $rules
      *
      * @throws RuntimeException If validator is not set in validation context.
      *
@@ -330,8 +328,8 @@ final class ValidationContext
     /**
      * Ensure that validator is set in validation context.
      *
-     * @psalm-assert ValidatorInterface $this->validator
-     * @psalm-assert DataSetInterface $this->globalDataSet
+     * @phpstan-assert !null $this->validator
+     * @phpstan-assert !null $this->globalDataSet
      *
      * @throws RuntimeException If validator is not set in validation context.
      */

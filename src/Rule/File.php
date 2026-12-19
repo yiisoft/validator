@@ -39,8 +39,8 @@ use const UPLOAD_ERR_NO_FILE;
  *
  * Use {@see Each} when validating multiple files.
  *
- * @psalm-import-type SkipOnEmptyValue from SkipOnEmptyInterface
- * @psalm-import-type WhenType from WhenInterface
+ * @phpstan-import-type SkipOnEmptyValue from SkipOnEmptyInterface
+ * @phpstan-import-type WhenType from WhenInterface
  *
  * @see FileHandler
  */
@@ -54,24 +54,22 @@ final class File implements DumpedRuleInterface, SkipOnErrorInterface, WhenInter
     /**
      * Allowed file extensions without a leading dot.
      *
-     * @var string[]|null
-     * @psalm-var list<string>|null
+     * @var list<string>|null
      */
     private readonly ?array $extensions;
 
     /**
      * Allowed MIME types.
      *
-     * @var string[]|null
-     * @psalm-var list<string>|null
+     * @var list<string>|null
      */
     private readonly ?array $mimeTypes;
 
     /**
-     * @param array|string|null $extensions Allowed file extensions without a leading dot. Values are case-insensitive
+     * @param list<string>|string|null $extensions Allowed file extensions without a leading dot. Values are case-insensitive
      * and may be provided either as an array or as a comma / space separated string. Files without extension will not
      * pass validation if it is configured.
-     * @param array|string|null $mimeTypes Allowed MIME types. Values are case-insensitive and may be provided either
+     * @param list<string>|string|null $mimeTypes Allowed MIME types. Values are case-insensitive and may be provided either
      * as an array or as a comma / space separated string. Wildcards like `image/*` are supported. For in-memory
      * stream uploads without a real file path, MIME validation fails unless {@see $trustClientMediaType} is enabled.
      * If `mime_content_type()` is unavailable, MIME checks for filesystem-backed files will fail validation.
@@ -152,16 +150,11 @@ final class File implements DumpedRuleInterface, SkipOnErrorInterface, WhenInter
      * - `{property}`: the translated label of the property being validated.
      * - `{Property}`: the translated label of the property being validated, capitalized.
      * - `{file}`: the validated file name when it is available.
-     * @param bool|callable|null $skipOnEmpty Whether to skip this rule if the validated value is empty.
+     * @param SkipOnEmptyValue $skipOnEmpty Whether to skip this rule if the validated value is empty.
      * See {@see SkipOnEmptyInterface}.
      * @param bool $skipOnError Whether to skip this rule if any of the previous rules gave an error.
      * See {@see SkipOnErrorInterface}.
-     * @param Closure|null $when A callable to define a condition for applying the rule. See {@see WhenInterface}.
-     *
-     * @psalm-param list<string>|string|null $extensions
-     * @psalm-param list<string>|string|null $mimeTypes
-     * @psalm-param SkipOnEmptyValue $skipOnEmpty
-     * @psalm-param WhenType $when
+     * @param WhenType $when A callable to define a condition for applying the rule. See {@see WhenInterface}.
      */
     public function __construct(
         array|string|null $extensions = null,
@@ -208,7 +201,7 @@ final class File implements DumpedRuleInterface, SkipOnErrorInterface, WhenInter
     }
 
     /**
-     * @psalm-return SkipOnEmptyValue
+     * @return SkipOnEmptyValue
      */
     public function getSkipOnEmpty(): bool|callable|null
     {
@@ -453,10 +446,9 @@ final class File implements DumpedRuleInterface, SkipOnErrorInterface, WhenInter
     }
 
     /**
-     * @psalm-param list<string>|string|null $value
+     * @param list<string>|string|null $value
      *
-     * @return string[]|null
-     * @psalm-return list<string>|null
+     * @return list<string>|null
      */
     private function normalizeList(array|string|null $value): ?array
     {

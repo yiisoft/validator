@@ -90,7 +90,7 @@ use Yiisoft\Validator\ValidatorInterface;
  *
  * @link https://www.php.net/manual/en/language.attributes.overview.php
  *
- * @psalm-import-type RawRulesMap from ValidatorInterface
+ * @phpstan-import-type RawRulesMap from ValidatorInterface
  */
 final class AttributesRulesProvider implements RulesProviderInterface
 {
@@ -101,12 +101,10 @@ final class AttributesRulesProvider implements RulesProviderInterface
 
     /**
      * @param class-string|object $source A source for parsing rules. Can be either a class name string or an instance.
-     * @param int $propertyVisibility Visibility levels the properties with rules must have. For example: public and
-     * protected only, this means that the rest (private ones) will be skipped. Defaults to all visibility levels
-     * (public, protected and private).
+     * @param int-mask-of<ReflectionProperty::IS_*> $propertyVisibility Visibility levels the properties with rules must
+     * have. For example: public and protected only, this means that the rest (private ones) will be skipped. Defaults
+     * to all visibility levels (public, protected and private).
      * @param bool $skipStaticProperties Whether the properties with "static" modifier must be skipped.
-     *
-     * @psalm-param int-mask-of<ReflectionProperty::IS_*> $propertyVisibility
      */
     public function __construct(
         string|object $source,
@@ -122,7 +120,7 @@ final class AttributesRulesProvider implements RulesProviderInterface
      * Returns rules parsed from attributes attached to class properties and class itself. Repetitive calls utilize
      * cache.
      *
-     * @return iterable The resulting rules is an array with the following structure:
+     * @return RawRulesMap The resulting rules is an array with the following structure:
      *
      * ```php
      * [
@@ -130,8 +128,6 @@ final class AttributesRulesProvider implements RulesProviderInterface
      *     'files' => [new Count(max: 3)], // Property specific rules.
      * ],
      * ```
-     *
-     * @psalm-return RawRulesMap
      */
     public function getRules(): iterable
     {

@@ -22,8 +22,8 @@ use Yiisoft\Validator\WhenInterface;
  * @see CompareHandler
  * @see AbstractCompare
  *
- * @psalm-import-type SkipOnEmptyValue from SkipOnEmptyInterface
- * @psalm-import-type WhenType from WhenInterface
+ * @phpstan-import-type SkipOnEmptyValue from SkipOnEmptyInterface
+ * @phpstan-import-type WhenType from WhenInterface
  */
 #[Attribute(Attribute::TARGET_PROPERTY | Attribute::IS_REPEATABLE)]
 final class GreaterThanOrEqual extends AbstractCompare
@@ -60,7 +60,7 @@ final class GreaterThanOrEqual extends AbstractCompare
      * When {@see CompareType::ORIGINAL} is used with complex types (neither scalar nor `null`), `{targetValue}`,
      * `{targetPropertyValue}` and `{targetValueOrProperty}` parameters might contain the actual type instead of the
      * value, e.g. "object" for predictable formatting.
-     * @param string $type The type of the values being compared:
+     * @param CompareType::ORIGINAL | CompareType::STRING | CompareType::NUMBER $type The type of the values being compared:
      *
      * - {@see CompareType::NUMBER}: default, both values will be converted to float numbers before comparison.
      * - {@see CompareType::ORIGINAL} - compare the values as is.
@@ -73,17 +73,12 @@ final class GreaterThanOrEqual extends AbstractCompare
      * {@see https://www.php.net/manual/en/language.operators.comparison.php} and PHP type comparison tables -
      * {@see https://www.php.net/manual/en/types.comparisons.php} sections in official PHP documentation.
      *
-     * @psalm-param CompareType::ORIGINAL | CompareType::STRING | CompareType::NUMBER $type
-     *
-     * @param bool|callable|null $skipOnEmpty Whether to skip this rule if the value validated is empty.
+     * @param SkipOnEmptyValue $skipOnEmpty Whether to skip this rule if the value validated is empty.
      * See {@see SkipOnEmptyInterface}.
      * @param bool $skipOnError Whether to skip this rule if any of the previous rules gave an error.
      * See {@see SkipOnErrorInterface}.
-     * @param Closure|null $when A callable to define a condition for applying the rule.
+     * @param WhenType $when A callable to define a condition for applying the rule.
      * See {@see WhenInterface}.
-     *
-     * @psalm-param SkipOnEmptyValue $skipOnEmpty
-     * @psalm-param WhenType $when
      */
     public function __construct(
         mixed $targetValue = null,

@@ -24,8 +24,8 @@ use function function_exists;
  * Note that the handler only checks if the URL scheme and host parts are correct.
  * It does not check the remaining parts of a URL.
  *
- * @psalm-import-type SkipOnEmptyValue from SkipOnEmptyInterface
- * @psalm-import-type WhenType from WhenInterface
+ * @phpstan-import-type SkipOnEmptyValue from SkipOnEmptyInterface
+ * @phpstan-import-type WhenType from WhenInterface
  *
  * @see UrlHandler
  */
@@ -37,8 +37,7 @@ final class Url implements DumpedRuleInterface, SkipOnErrorInterface, WhenInterf
     use WhenTrait;
 
     /**
-     * @var string The regular expression used to validate the value.
-     * @psalm-var non-empty-string
+     * @var non-empty-string The regular expression used to validate the value.
      */
     private string $pattern;
 
@@ -68,12 +67,9 @@ final class Url implements DumpedRuleInterface, SkipOnErrorInterface, WhenInterf
      *
      * - `{property}`: the translated label of the property being validated.
      * - `{value}`: the value of the property being validated.
-     * @param bool|callable|null $skipOnEmpty Whether to skip this rule if the validated value is empty. See {@see SkipOnEmptyInterface}.
+     * @param SkipOnEmptyValue $skipOnEmpty Whether to skip this rule if the validated value is empty. See {@see SkipOnEmptyInterface}.
      * @param bool $skipOnError Whether to skip this rule if any of the previous rules gave an error. See {@see SkipOnErrorInterface}.
-     * @param Closure|null $when A callable to define a condition for applying the rule. See {@see WhenInterface}.
-     *
-     * @psalm-param SkipOnEmptyValue $skipOnEmpty
-     * @psalm-param WhenType $when
+     * @param WhenType $when A callable to define a condition for applying the rule. See {@see WhenInterface}.
      *
      * @throws RuntimeException If intl extension is not enabled and {@see $enableIdn} is true.
      */
@@ -93,7 +89,7 @@ final class Url implements DumpedRuleInterface, SkipOnErrorInterface, WhenInterf
         }
 
         /**
-         * @psalm-var non-empty-string $pattern
+         * @var non-empty-string $pattern
          */
         $this->pattern = $pattern;
 
@@ -115,8 +111,7 @@ final class Url implements DumpedRuleInterface, SkipOnErrorInterface, WhenInterf
     /**
      * Get ready to use regular expression pattern applied for URL validation.
      *
-     * @return string Regular expression pattern applied for URL validation.
-     * @psalm-return non-empty-string
+     * @return non-empty-string Regular expression pattern applied for URL validation.
      *
      * @see $pattern
      */

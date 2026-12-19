@@ -1,0 +1,8 @@
+parameters:
+    level: max
+    paths:
+        - src
+    phpVersion:
+        min: 80100 # PHP 8.1
+        max: 80599 # PHP 8.5, including all patch releases
+    treatPhpDocTypesAsCertain: false

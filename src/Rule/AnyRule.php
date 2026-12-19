@@ -37,10 +37,10 @@ use Yiisoft\Validator\WhenInterface;
  *
  * @see StopOnErrorHandler Corresponding handler performing the actual validation.
  *
- * @psalm-import-type SkipOnEmptyValue from SkipOnEmptyInterface
- * @psalm-import-type WhenType from WhenInterface
- * @psalm-import-type NormalizedRulesList from RulesNormalizer
- * @psalm-import-type RawRulesList from ValidatorInterface
+ * @phpstan-import-type SkipOnEmptyValue from SkipOnEmptyInterface
+ * @phpstan-import-type WhenType from WhenInterface
+ * @phpstan-import-type NormalizedRulesList from RulesNormalizer
+ * @phpstan-import-type RawRulesList from ValidatorInterface
  */
 #[Attribute(Attribute::TARGET_CLASS | Attribute::TARGET_PROPERTY | Attribute::IS_REPEATABLE)]
 final class AnyRule implements
@@ -55,30 +55,21 @@ final class AnyRule implements
     use WhenTrait;
 
     /**
-     * @var iterable A set of normalized rules that needs to be run.
-     *
-     * @psalm-var NormalizedRulesList
+     * @var NormalizedRulesList A set of normalized rules that needs to be run.
      */
     private iterable $rules = [];
 
     /**
      * @param string $message Error message used when validation fails because none of the inner {@see $rules} has
      * passed the validation.
-     *
-     * @param iterable $rules A set of rules for running the validation. They will be normalized during initialization
-     * using {@see RulesNormalizer}.
-     *
-     * @psalm-param RawRulesList $rules
-     *
-     * @param bool|callable|null $skipOnEmpty Whether to skip this `Any` rule with all defined {@see $rules} if the
+     * @param RawRulesList $rules A set of rules for running the validation. They will be normalized during
+     * initialization using {@see RulesNormalizer}.
+     * @param SkipOnEmptyValue $skipOnEmpty Whether to skip this `Any` rule with all defined {@see $rules} if the
      * validated value is empty / not passed. See {@see SkipOnEmptyInterface}.
      * @param bool $skipOnError Whether to skip this `Any` rule with all defined {@see $rules} if any of the previous
      * rules gave an error. See {@see SkipOnErrorInterface}.
-     * @param Closure|null $when A callable to define a condition for applying this `Any` rule with all defined
+     * @param WhenType $when A callable to define a condition for applying this `Any` rule with all defined
      * {@see $rules}. See {@see WhenInterface}.
-     *
-     * @psalm-param SkipOnEmptyValue $skipOnEmpty
-     * @psalm-param WhenType $when
      */
     public function __construct(
         iterable $rules,
@@ -99,9 +90,7 @@ final class AnyRule implements
     /**
      * Gets a set of rules for running the validation.
      *
-     * @return iterable A set of rules.
-     *
-     * @psalm-return NormalizedRulesList
+     * @return NormalizedRulesList A set of rules.
      */
     public function getRules(): iterable
     {
@@ -156,7 +145,7 @@ final class AnyRule implements
     /**
      * Dumps defined {@see $rules} to array.
      *
-     * @return array The array of rules with their options.
+     * @return mixed[][] The array of rules with their options.
      */
     private function dumpRulesAsArray(): array
     {

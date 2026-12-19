@@ -29,9 +29,9 @@ use Yiisoft\Validator\WhenInterface;
  *
  * @see RequiredHandler Corresponding handler performing the actual validation.
  *
- * @psalm-type EmptyConditionType = callable(mixed,bool):bool
+ * @phpstan-type EmptyConditionType = callable(mixed,bool):bool
  *
- * @psalm-import-type WhenType from WhenInterface
+ * @phpstan-import-type WhenType from WhenInterface
  */
 #[Attribute(Attribute::TARGET_PROPERTY | Attribute::IS_REPEATABLE)]
 final class Required implements DumpedRuleInterface, SkipOnErrorInterface, WhenInterface
@@ -40,7 +40,7 @@ final class Required implements DumpedRuleInterface, SkipOnErrorInterface, WhenI
     use WhenTrait;
 
     /**
-     * @var callable|null An empty condition (either a callable or class implementing `__invoke()` method) used to
+     * @var EmptyConditionType|null An empty condition (either a callable or class implementing `__invoke()` method) used to
      * determine emptiness of the value. The signature must be like the following:
      *
      * ```php
@@ -48,8 +48,6 @@ final class Required implements DumpedRuleInterface, SkipOnErrorInterface, WhenI
      * ```
      *
      * `$isPropertyMissing` is a flag defining whether the property is missing (not used / not passed at all).
-     *
-     * @psalm-var EmptyConditionType|null
      */
     private $emptyCondition;
 
@@ -65,15 +63,11 @@ final class Required implements DumpedRuleInterface, SkipOnErrorInterface, WhenI
      * You may use the following placeholders in the message:
      *
      * - `{property}`: the translated label of the property being validated.
-     * @param callable|null $emptyCondition An empty condition used to determine emptiness of the value.
-     *
-     * @psalm-param EmptyConditionType|null $emptyCondition
+     * @param EmptyConditionType|null $emptyCondition An empty condition used to determine emptiness of the value.
      *
      * @param bool $skipOnError Whether to skip this rule if any of the previous rules gave an error. See
      * {@see SkipOnErrorInterface}.
-     * @param Closure|null $when A callable to define a condition for applying the rule. See {@see WhenInterface}.
-     *
-     * @psalm-param WhenType $when
+     * @param WhenType $when A callable to define a condition for applying the rule. See {@see WhenInterface}.
      */
     public function __construct(
         private string $message = '{Property} cannot be blank.',
@@ -117,9 +111,7 @@ final class Required implements DumpedRuleInterface, SkipOnErrorInterface, WhenI
     /**
      * Gets empty condition used to determine emptiness of the value.
      *
-     * @return callable|null Empty condition.
-     *
-     * @psalm-return EmptyConditionType|null
+     * @return EmptyConditionType|null Empty condition.
      *
      * @see $emptyCondition
      */

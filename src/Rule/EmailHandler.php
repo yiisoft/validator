@@ -49,15 +49,6 @@ final class EmailHandler implements RuleHandlerInterface
                 ? (bool) preg_match($rule->getIdnEmailPattern(), $value)
                 : false;
         } else {
-            /**
-             * @psalm-var array{
-             *     name: string,
-             *     local: non-empty-string,
-             *     open: string,
-             *     domain: non-empty-string,
-             *     close: string,
-             * } $matches
-             */
             $valid = $this->validateParsedValue(
                 $rule,
                 $value,

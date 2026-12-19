@@ -22,8 +22,8 @@ use Yiisoft\Validator\WhenInterface;
  * @see NumberHandler
  * @see AbstractNumber
  *
- * @psalm-import-type SkipOnEmptyValue from SkipOnEmptyInterface
- * @psalm-import-type WhenType from WhenInterface
+ * @phpstan-import-type SkipOnEmptyValue from SkipOnEmptyInterface
+ * @phpstan-import-type WhenType from WhenInterface
  */
 #[Attribute(Attribute::TARGET_PROPERTY | Attribute::IS_REPEATABLE)]
 final class Integer extends AbstractNumber
@@ -61,14 +61,11 @@ final class Integer extends AbstractNumber
      * - `{value}`: actual value.
      * @param string $pattern The regular expression for matching numbers. It defaults to a pattern that matches integer
      * numbers with optional leading zero part (e.g. 01).
-     * @param bool|callable|null $skipOnEmpty Whether to skip this rule if the value validated is empty. See
+     * @param SkipOnEmptyValue $skipOnEmpty Whether to skip this rule if the value validated is empty. See
      * {@see SkipOnEmptyInterface}.
      * @param bool $skipOnError Whether to skip this rule if any of the previous rules gave an error. See
      * {@see SkipOnErrorInterface}.
-     * @param Closure|null $when A callable to define a condition for applying the rule. See {@see WhenInterface}.
-     *
-     * @psalm-param SkipOnEmptyValue $skipOnEmpty
-     * @psalm-param WhenType $when
+     * @param WhenType $when A callable to define a condition for applying the rule. See {@see WhenInterface}.
      */
     public function __construct(
         float|int|null $min = null,

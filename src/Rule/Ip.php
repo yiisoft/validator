@@ -19,8 +19,8 @@ use Yiisoft\Validator\WhenInterface;
 /**
  * Checks if the value is a valid IPv4/IPv6 address or subnet.
  *
- * @psalm-import-type SkipOnEmptyValue from SkipOnEmptyInterface
- * @psalm-import-type WhenType from WhenInterface
+ * @phpstan-import-type SkipOnEmptyValue from SkipOnEmptyInterface
+ * @phpstan-import-type WhenType from WhenInterface
  *
  * @see IpHandler
  */
@@ -34,7 +34,7 @@ final class Ip implements DumpedRuleInterface, SkipOnErrorInterface, WhenInterfa
     private IpRanges $ranges;
 
     /**
-     * @param array $networks Custom network aliases, that can be used in {@see $ranges}:
+     * @param array<string, list<string>> $networks Custom network aliases, that can be used in {@see $ranges}:
      *
      *  - key - alias name.
      *  - value - array of strings. String can be an IP range, IP address or another alias. String can be negated
@@ -50,8 +50,6 @@ final class Ip implements DumpedRuleInterface, SkipOnErrorInterface, WhenInterfa
      *  - `localhost`: `127.0.0.0/8', ::1`.
      *  - `documentation`: `192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24, 2001:db8::/32`.
      *  - `system`: `multicast, linklocal, localhost, documentation`.
-     *
-     * @psalm-param array<string, list<string>> $networks
      *
      * @param bool $allowIpv4 Whether the validating value can be an IPv4 address. Defaults to `true`.
      * @param bool $allowIpv6 Whether the validating value can be an IPv6 address. Defaults to `true`.
@@ -140,14 +138,11 @@ final class Ip implements DumpedRuleInterface, SkipOnErrorInterface, WhenInterfa
      *
      * In this example, access is allowed for all the IPv4 and IPv6 addresses excluding the `192.168.10.0/24`
      * subnet. IPv4 address `192.168.10.128` is also allowed, because it is listed before the restriction.
-     * @param bool|callable|null $skipOnEmpty Whether to skip this rule if the validated value is empty / not passed.
+     * @param SkipOnEmptyValue $skipOnEmpty Whether to skip this rule if the validated value is empty / not passed.
      * See {@see SkipOnEmptyInterface}.
      * @param bool $skipOnError Whether to skip this rule if any of the previous rules gave an error. See
      * {@see SkipOnErrorInterface}.
-     * @param Closure|null $when A callable to define a condition for applying the rule. See {@see WhenInterface}.
-     *
-     * @psalm-param SkipOnEmptyValue $skipOnEmpty
-     * @psalm-param WhenType $when
+     * @param WhenType $when A callable to define a condition for applying the rule. See {@see WhenInterface}.
      *
      * @throws InvalidArgumentException If configuration is wrong.
      */
@@ -194,7 +189,7 @@ final class Ip implements DumpedRuleInterface, SkipOnErrorInterface, WhenInterfa
     /**
      * Get custom network aliases, that can be used in {@see $ranges}.
      *
-     * @return array Network aliases.
+     * @return array<string, string[]> Network aliases.
      *
      * @deprecated Use {@see IpRanges::getNetworks()} instead.
      */
