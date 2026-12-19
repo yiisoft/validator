@@ -23,6 +23,7 @@ use Yiisoft\Validator\Validator;
 
 use const UPLOAD_ERR_NO_FILE;
 use const UPLOAD_ERR_OK;
+use const PHP_VERSION_ID;
 
 final class ImageTest extends RuleTestCase
 {
@@ -550,7 +551,11 @@ final class ImageTest extends RuleTestCase
 
         $this->assertFalse($result->isValid());
         $this->assertSame(['Value must be an image.'], $result->getErrorMessages());
-        $this->assertSame('mime_content_type(test): Failed to open stream: No such file or directory', $errorMessage);
+
+        $expectedErrorMessage = PHP_VERSION_ID >= 80600
+            ? 'mime_content_type(): Failed to open stream: No such file or directory'
+            : 'mime_content_type(test): Failed to open stream: No such file or directory';
+        $this->assertSame($expectedErrorMessage, $errorMessage);
     }
 
     protected function getDifferentRuleInHandlerItems(): array
