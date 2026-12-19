@@ -550,10 +550,11 @@ final class ImageTest extends RuleTestCase
 
         $this->assertFalse($result->isValid());
         $this->assertSame(['Value must be an image.'], $result->getErrorMessages());
-        // The warning format differs between PHP versions: "mime_content_type(test): ..." before PHP 8.6
-        // and "mime_content_type(): ..." since PHP 8.6.
-        $this->assertStringContainsString('mime_content_type', $errorMessage);
-        $this->assertStringContainsString('Failed to open stream: No such file or directory', $errorMessage);
+
+        $expectedErrorMessage = PHP_VERSION_ID >= 80600
+            ? 'mime_content_type(): Failed to open stream: No such file or directory'
+            : 'mime_content_type(test): Failed to open stream: No such file or directory';
+        $this->assertSame($expectedErrorMessage, $errorMessage);
     }
 
     protected function getDifferentRuleInHandlerItems(): array
