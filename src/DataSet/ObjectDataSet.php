@@ -299,13 +299,6 @@ final class ObjectDataSet implements
         return $this->parser->hasProperty($property);
     }
 
-    /**
-     * Returns the validated data as array.
-     *
-     * @return array<string, mixed>|null Result of object {@see DataSetInterface::getData()} method, if it was implemented
-     * {@see DataSetInterface}, otherwise returns the validated data as an associative array - a mapping between
-     * property names and their values.
-     */
     public function getData(): ?array
     {
         if ($this->dataSetProvided) {
