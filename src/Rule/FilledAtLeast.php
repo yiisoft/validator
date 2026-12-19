@@ -51,15 +51,12 @@ final class FilledAtLeast implements DumpedRuleInterface, SkipOnErrorInterface, 
      * - `{properties} - the translated labels of the properties some of which must be filled (within the property being
      * validated).
      * - `{min}`: the minimum number of property values that was not met.
-     * @param bool|callable|null $skipOnEmpty Whether to skip this rule if the value validated is empty.
+     * @param SkipOnEmptyValue $skipOnEmpty Whether to skip this rule if the value validated is empty.
      * See {@see SkipOnEmptyInterface}.
      * @param bool $skipOnError Whether to skip this rule if any of the previous rules gave an error.
      * See {@see SkipOnErrorInterface}.
-     * @param Closure|null $when A callable to define a condition for applying the rule.
+     * @param WhenType $when A callable to define a condition for applying the rule.
      * See {@see WhenInterface}.
-     *
-     * @param SkipOnEmptyValue $skipOnEmpty
-     * @param WhenType $when
      */
     public function __construct(
         private array $properties,

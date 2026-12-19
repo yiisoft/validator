@@ -154,11 +154,9 @@ final class ObjectParser
          */
         private readonly string|object $source,
         /**
-         * @var int Visibility levels the parsed properties must have. For example: public and protected only, this
-         * means that the rest (private ones) will be skipped. Defaults to all visibility levels (public, protected and
-         * private).
-         *
-         * @var int-mask-of<ReflectionProperty::IS_*>
+         * @var int-mask-of<ReflectionProperty::IS_*> Visibility levels the parsed properties must have. For example:
+         * public and protected only, this means that the rest (private ones) will be skipped. Defaults to all
+         * visibility levels (public, protected and private).
          */
         private readonly int $propertyVisibility = ReflectionProperty::IS_PRIVATE
         | ReflectionProperty::IS_PROTECTED
@@ -409,11 +407,10 @@ final class ObjectParser
                 /**
                  * @var list<RulesCacheItem> $data
                  */
-                $keyRules = [];
                 foreach ($data as $rule) {
-                    $keyRules[] = $this->prepareRule($rule[0]);
+                    /** @phpstan-ignore offsetAccess.nonOffsetAccessible */
+                    $rules[$key][] = $this->prepareRule($rule[0]);
                 }
-                $rules[$key] = $keyRules;
             }
         }
         return $rules;

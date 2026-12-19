@@ -50,12 +50,9 @@ final class InvalidCallbackReturnTypeException extends Exception implements Frie
         return 'Invalid callable return value';
     }
 
-    /**
-     * @return string Suggestion on how to fix the exception.
-     */
     public function getSolution(): string
     {
-        $solution = <<<SOLUTION
+        return <<<SOLUTION
 The callback must return an instance of `\Yiisoft\Validator\Result`. An example of a valid callback:
 
 ```php
@@ -73,7 +70,5 @@ static function (mixed \$value): Result
 }
 ```
 SOLUTION;
-
-        return $solution;
     }
 }

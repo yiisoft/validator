@@ -24,7 +24,7 @@ final class ArrayDataSet implements DataWrapperInterface
 {
     public function __construct(
         /**
-         * @var array<array-key, mixed> A mapping between property names and their values.
+         * @var mixed[] A mapping between property names and their values.
          */
         private array $data = [],
     ) {}
@@ -47,7 +47,7 @@ final class ArrayDataSet implements DataWrapperInterface
     /**
      * A getter for {@see $data} property. Returns the validated data as a whole in a form of array.
      *
-     * @return array<array-key, mixed> A mapping between property names and their values.
+     * @return mixed[] A mapping between property names and their values.
      */
     public function getData(): array
     {
@@ -55,7 +55,7 @@ final class ArrayDataSet implements DataWrapperInterface
     }
 
     /**
-     * @return array<array-key, mixed> A mapping between property names and their values.
+     * @return mixed[] A mapping between property names and their values.
      */
     public function getSource(): array
     {

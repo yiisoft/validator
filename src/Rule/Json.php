@@ -46,14 +46,11 @@ final class Json implements DumpedRuleInterface, SkipOnErrorInterface, WhenInter
      *
      * - `{property}`: the translated label of the property being validated.
      * - `{value}`: the value being validated.
-     * @param bool|callable|null $skipOnEmpty Whether to skip this rule if the validated value is empty / not passed.
+     * @param SkipOnEmptyValue $skipOnEmpty Whether to skip this rule if the validated value is empty / not passed.
      * See {@see SkipOnEmptyInterface}.
      * @param bool $skipOnError Whether to skip this rule if any of the previous rules gave an error. See
      * {@see SkipOnErrorInterface}.
-     * @param Closure|null $when A callable to define a condition for applying the rule. See {@see WhenInterface}.
-     *
-     * @param SkipOnEmptyValue $skipOnEmpty
-     * @param WhenType $when
+     * @param WhenType $when A callable to define a condition for applying the rule. See {@see WhenInterface}.
      */
     public function __construct(
         private string $incorrectInputMessage = '{Property} must be a string. {type} given.',

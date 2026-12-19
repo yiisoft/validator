@@ -28,20 +28,17 @@ use function is_bool;
 trait SkipOnEmptyTrait
 {
     /**
-     * @var bool|callable|null $skipOnEmpty Whether to skip this rule if the validated value is empty / not passed.
+     * @var SkipOnEmptyValue $skipOnEmpty Whether to skip this rule if the validated value is empty / not passed.
      * See {@see SkipOnEmptyInterface}.
-     * @var SkipOnEmptyValue $skipOnEmpty
      */
     private mixed $skipOnEmpty = null;
 
     /**
      * An immutable setter to change `$skipOnEmpty` property.
      *
-     * @param bool|callable|null $value A new value.
+     * @param SkipOnEmptyValue $value A new value.
      *
      * @return static The new instance with a changed value.
-     *
-     * @param SkipOnEmptyValue $value
      */
     public function skipOnEmpty(bool|callable|null $value): static
     {
@@ -53,9 +50,7 @@ trait SkipOnEmptyTrait
     /**
      * A getter for `$skipOnEmpty` property.
      *
-     * @return bool|callable|null A current raw (non-normalized) value.
-     *
-     * @return SkipOnEmptyValue
+     * @return SkipOnEmptyValue A current raw (non-normalized) value.
      */
     public function getSkipOnEmpty(): bool|callable|null
     {

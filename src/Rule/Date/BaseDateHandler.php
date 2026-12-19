@@ -213,6 +213,7 @@ abstract class BaseDateHandler implements RuleHandlerInterface
             $timeZone,
         );
 
+        /** @phpstan-ignore return.type (IntlDateFormatter::format() never returns false for DateTimeInterface) */
         return $formatter->format($date);
     }
 

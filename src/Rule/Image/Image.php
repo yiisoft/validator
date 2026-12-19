@@ -105,14 +105,11 @@ final class Image implements DumpedRuleInterface, SkipOnErrorInterface, WhenInte
      *  `3`.
      * - `{aspectRatioMargin}`: expected margin for aspect ratio in percents.
      *
-     * @param bool|callable|null $skipOnEmpty Whether to skip this rule if the value validated is empty.
+     * @param SkipOnEmptyValue $skipOnEmpty Whether to skip this rule if the value validated is empty.
      * See {@see SkipOnEmptyInterface}.
      * @param bool $skipOnError Whether to skip this rule if any of the previous rules gave an error.
      * See {@see SkipOnErrorInterface}.
-     * @param Closure|null $when A callable to define a condition for applying the rule. See {@see WhenInterface}.
-     *
-     * @param SkipOnEmptyValue $skipOnEmpty
-     * @param WhenType $when
+     * @param WhenType $when A callable to define a condition for applying the rule. See {@see WhenInterface}.
      */
     public function __construct(
         private ?int $width = null,

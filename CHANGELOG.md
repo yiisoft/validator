@@ -2,8 +2,10 @@
 
 ## 2.6.3 under development
 
-- Chg #831: Replace Psalm with PHPStan (@dyaskur)
 - Enh #832: Add PHP 8.6 support (@dyaskur)
+- Chg #831: Replace Psalm with PHPStan (@dyaskur, @vjik)
+- Enh #831: Narrow return type of `InvalidCallbackReturnTypeException::getSolution()` from `string|null` to `string`
+  (@vjik)
 
 ## 2.6.2 November 23, 2026
 

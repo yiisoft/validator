@@ -77,9 +77,7 @@ final class Result
      * @param string|null $escape Symbol that will be escaped with a backslash char (`\`) in path elements.
      * When it's null path is returned without escaping.
      *
-     * @return array Arrays of error messages indexed by property path.
-     *
-     * @return array<string, non-empty-list<string>>
+     * @return array<string, non-empty-list<string>> Arrays of error messages indexed by property path.
      */
     public function getErrorMessagesIndexedByPath(string $separator = '.', ?string $escape = '.'): array
     {
@@ -100,9 +98,7 @@ final class Result
      * @param string|null $escape Symbol that will be escaped with a backslash char (`\`) in path elements.
      * When it's null path is returned without escaping.
      *
-     * @return array Strings of error messages indexed by property path.
-     *
-     * @return array<string, string>
+     * @return array<string, string> Strings of error messages indexed by property path.
      */
     public function getFirstErrorMessagesIndexedByPath(string $separator = '.', ?string $escape = '.'): array
     {
@@ -119,9 +115,7 @@ final class Result
      *
      * @throws InvalidArgumentException If top level property has a non-string type.
      *
-     * @return array Arrays of error messages indexed by property name.
-     *
-     * @return array<string, non-empty-list<string>>
+     * @return array<string, non-empty-list<string>> Arrays of error messages indexed by property name.
      */
     public function getErrorMessagesIndexedByProperty(): array
     {
@@ -142,9 +136,7 @@ final class Result
      *
      * @throws InvalidArgumentException If top level property has a non-string type.
      *
-     * @return array Strings of error messages indexed by property name.
-     *
-     * @return array<string, string>
+     * @return array<string, string> Strings of error messages indexed by property name.
      */
     public function getFirstErrorMessagesIndexedByProperty(): array
     {
@@ -165,9 +157,7 @@ final class Result
      *
      * @param string $property Property name.
      *
-     * @return Error[] Array of error objects.
-     *
-     * @return list<Error>
+     * @return list<Error> Array of error objects.
      */
     public function getPropertyErrors(string $property): array
     {
@@ -184,9 +174,7 @@ final class Result
     /**
      * Get an array of error messages for the property specified.
      *
-     * @return string[] Error messages.
-     *
-     * @return list<string>
+     * @return list<string> Error messages.
      */
     public function getPropertyErrorMessages(string $property): array
     {
@@ -227,9 +215,7 @@ final class Result
      * @param string|null $escape Symbol that will be escaped with a backslash char (`\`) in path elements.
      * When it's null path is returned without escaping.
      *
-     * @return array Arrays of error messages for the property specified indexed by property path.
-     *
-     * @return array<string, non-empty-list<string>>
+     * @return array<string, non-empty-list<string>> Arrays of error messages for the property specified indexed by property path.
      */
     public function getPropertyErrorMessagesIndexedByPath(
         string $property,
@@ -252,9 +238,7 @@ final class Result
     /**
      * Get common error messages that are not attached to any property.
      *
-     * @return string[] Error messages.
-     *
-     * @return list<string>
+     * @return list<string> Error messages.
      */
     public function getCommonErrorMessages(): array
     {
@@ -265,15 +249,11 @@ final class Result
      * Add an error.
      *
      * @param string|Stringable $message The raw validation error message. See {@see Error::$message}.
-     * @param array $parameters Parameters used for {@see $message} translation - a mapping between parameter
+     * @param array<string,scalar|null> $parameters Parameters used for {@see $message} translation - a mapping between parameter
      * names and values. See {@see Error::$parameters}.
      *
-     * @param array<string,scalar|null> $parameters
-     *
-     * @param array $valuePath A sequence of keys determining where a value caused the validation
+     * @param list<int|string> $valuePath A sequence of keys determining where a value caused the validation
      * error is located within a nested structure. See {@see Error::$valuePath}.
-     *
-     * @param list<int|string> $valuePath
      *
      * @return $this Same instance of result.
      */

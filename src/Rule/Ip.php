@@ -34,7 +34,7 @@ final class Ip implements DumpedRuleInterface, SkipOnErrorInterface, WhenInterfa
     private IpRanges $ranges;
 
     /**
-     * @param array $networks Custom network aliases, that can be used in {@see $ranges}:
+     * @param array<string, list<string>> $networks Custom network aliases, that can be used in {@see $ranges}:
      *
      *  - key - alias name.
      *  - value - array of strings. String can be an IP range, IP address or another alias. String can be negated
@@ -50,8 +50,6 @@ final class Ip implements DumpedRuleInterface, SkipOnErrorInterface, WhenInterfa
      *  - `localhost`: `127.0.0.0/8', ::1`.
      *  - `documentation`: `192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24, 2001:db8::/32`.
      *  - `system`: `multicast, linklocal, localhost, documentation`.
-     *
-     * @param array<string, list<string>> $networks
      *
      * @param bool $allowIpv4 Whether the validating value can be an IPv4 address. Defaults to `true`.
      * @param bool $allowIpv6 Whether the validating value can be an IPv6 address. Defaults to `true`.

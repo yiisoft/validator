@@ -60,7 +60,7 @@ final class NotEqual extends AbstractCompare
      * When {@see CompareType::ORIGINAL} is used with complex types (neither scalar nor `null`), `{targetValue}`,
      * `{targetPropertyValue}` and `{targetValueOrProperty}` parameters might contain the actual type instead of the
      * value, e.g. "object" for predictable formatting.
-     * @param string $type The type of the values being compared:
+     * @param CompareType::ORIGINAL | CompareType::STRING | CompareType::NUMBER $type The type of the values being compared:
      *
      * - {@see CompareType::NUMBER}: default, both values will be converted to float numbers before comparison.
      * - {@see CompareType::ORIGINAL} - compare the values as is.
@@ -73,18 +73,13 @@ final class NotEqual extends AbstractCompare
      * {@see https://www.php.net/manual/en/language.operators.comparison.php} and PHP type comparison tables -
      * {@see https://www.php.net/manual/en/types.comparisons.php} sections in official PHP documentation.
      *
-     * @param CompareType::ORIGINAL | CompareType::STRING | CompareType::NUMBER $type
-     *
      * @param bool $strict Whether to use strict checks without type juggling.
-     * @param bool|callable|null $skipOnEmpty Whether to skip this rule if the value validated is empty.
+     * @param SkipOnEmptyValue $skipOnEmpty Whether to skip this rule if the value validated is empty.
      * See {@see SkipOnEmptyInterface}.
      * @param bool $skipOnError Whether to skip this rule if any of the previous rules gave an error.
      * See {@see SkipOnErrorInterface}.
-     * @param Closure|null $when A callable to define a condition for applying the rule.
+     * @param WhenType $when A callable to define a condition for applying the rule.
      * See {@see WhenInterface}.
-     *
-     * @param SkipOnEmptyValue $skipOnEmpty
-     * @param WhenType $when
      */
     public function __construct(
         mixed $targetValue = null,

@@ -61,7 +61,7 @@ final class Validator implements ValidatorInterface
      * corresponding instances. If not provided, {@see SimpleRuleContainer} used as a default one.
      * @param TranslatorInterface|null $translator Optional translator instance used for translations of error messages.
      * If not provided, a default one is created via {@see createDefaultTranslator()}.
-     * @param bool|callable|null $defaultSkipOnEmpty Raw non-normalized "skip on empty" value (see
+     * @param SkipOnEmptyValue $defaultSkipOnEmpty Raw non-normalized "skip on empty" value (see
      * {@see SkipOnEmptyInterface::getSkipOnEmpty()}).
      * @param string $translationCategory A name for {@see CategorySource} used during creation
      * ({@see createDefaultTranslator()}) of default translator ({@see TranslatorInterface}) in case `$translator`
@@ -71,8 +71,6 @@ final class Validator implements ValidatorInterface
      * @param MessageFormatterInterface|null $messageFormatter A message formatter instance used for formats of error
      * messages that requires format only. If not provided, message is returned as is.
      * @param string $messageFormatterLocale Locale to use when error message requires format only.
-     *
-     * @param SkipOnEmptyValue $defaultSkipOnEmpty
      */
     public function __construct(
         ?RuleHandlerResolverInterface $ruleHandlerResolver = null,
@@ -99,14 +97,12 @@ final class Validator implements ValidatorInterface
     /**
      * An immutable setter to change default "skip on empty" condition.
      *
-     * @param bool|callable|null $value A new raw non-normalized "skip on empty" value (see
+     * @param SkipOnEmptyValue $value A new raw non-normalized "skip on empty" value (see
      * {@see SkipOnEmptyInterface::getSkipOnEmpty()}).
      *
      * @return static The new instance with a changed value.
      *
      * @see $defaultSkipOnEmptyCondition
-     *
-     * @param SkipOnEmptyValue $value
      */
     public function withDefaultSkipOnEmptyCondition(bool|callable|null $value): static
     {
@@ -182,9 +178,7 @@ final class Validator implements ValidatorInterface
      * rules to a one unified result.
      *
      * @param mixed $value The validated value of any type.
-     * @param iterable $rules Normalized rules ({@see RuleInterface} that can be iterated).
-     *
-     * @param iterable<RuleInterface> $rules
+     * @param iterable<RuleInterface> $rules Normalized rules ({@see RuleInterface} that can be iterated).
      *
      * @param ValidationContext $context Validation context.
      *

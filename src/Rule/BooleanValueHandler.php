@@ -50,9 +50,7 @@ final class BooleanValueHandler implements RuleHandlerInterface
      * @param BooleanValue $rule A rule instance.
      * @param ValidationContext $context Validation context.
      *
-     * @return array A mapping between property names and their values.
-     *
-     * @return array<string,scalar|null>
+     * @return array<string,scalar|null> A mapping between property names and their values.
      */
     private function getCommonResultParameters(BooleanValue $rule, ValidationContext $context): array
     {

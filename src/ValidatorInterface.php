@@ -30,12 +30,10 @@ interface ValidatorInterface
      * {@see RulesProviderInterface::getRules()} (works only when `$rules` argument is not provided and ignored
      * otherwise).
      * - Any other value is normalized to data set using {@see DataSetNormalizer}.
-     * @param callable|iterable|object|string|null $rules Rules to apply for validating data. If specified, this
+     * @param RawRules|null $rules Rules to apply for validating data. If specified, this
      * argument has higher priority over {@see RulesProviderInterface::getRules()} provided in `$data` argument. A
      * variety of types is supported. They are normalized before usage, please refer to {@see RulesNormalizer}
      * documentation to see what structures can be passed.
-     *
-     * @param RawRules|null $rules
      *
      * @param ValidationContext|null $context Validation context that may be taken into account when performing
      * validation.

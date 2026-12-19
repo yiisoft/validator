@@ -27,12 +27,9 @@ final class SkipOnEmptyNormalizer
      * - A callable is left as is.
      * - Other types are rejected causing the exception.
      *
-     * @param bool|callable|null $skipOnEmpty Raw "skip on empty" value of any type.
+     * @param SkipOnEmptyValue $skipOnEmpty Raw "skip on empty" value of any type.
      *
-     * @return callable An empty condition as a callable.
-     *
-     * @param SkipOnEmptyValue $skipOnEmpty
-     * @return SkipOnEmptyCallable
+     * @return SkipOnEmptyCallable An empty condition as a callable.
      */
     public static function normalize(bool|callable|null $skipOnEmpty): callable
     {
