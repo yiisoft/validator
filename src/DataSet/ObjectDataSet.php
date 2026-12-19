@@ -20,7 +20,6 @@ use Yiisoft\Validator\ValidatorInterface;
 use function array_unshift;
 use function is_int;
 use function is_iterable;
-use function is_callable;
 
 /**
  * A data set for object data. The object passed to this data set can provide rules and data by implementing
@@ -154,7 +153,6 @@ use function is_callable;
  *
  * @link https://www.php.net/manual/en/language.attributes.overview.php
  *
- * @phpstan-import-type RawRulesList from ValidatorInterface
  * @phpstan-import-type RawRulesMap from ValidatorInterface
  */
 final class ObjectDataSet implements
@@ -178,12 +176,10 @@ final class ObjectDataSet implements
     private readonly ObjectParser $parser;
 
     /**
-     * @param int $propertyVisibility Visibility levels the properties with rules / data must have. For example: public
-     * and protected only, this means that the rest (private ones) will be skipped. Defaults to all visibility levels
-     * (public, protected and private).
+     * @param int-mask-of<ReflectionProperty::IS_*> $propertyVisibility Visibility levels the properties with rules /
+     * data must have. For example: public and protected only, this means that the rest (private ones) will be skipped.
+     * Defaults to all visibility levels (public, protected and private).
      * @param bool $useCache Whether to use cache for data and attribute methods (partially) and rules (completely).
-     *
-     * @param int-mask-of<ReflectionProperty::IS_*> $propertyVisibility
      */
     public function __construct(
         /**
@@ -211,9 +207,7 @@ final class ObjectDataSet implements
      * PHP attributes, so, when used together, all rules will be merged, but rules from PHP attributes will be applied
      * first.
      *
-     * @return iterable The resulting rules is an array with the following structure:
-     *
-     * @return RawRulesMap
+     * @return RawRulesMap The resulting rules is an array with the following structure:
      *
      * ```php
      * [
@@ -256,20 +250,12 @@ final class ObjectDataSet implements
                 continue;
             }
 
-            $existingRule = $rules[$key];
-            if (is_iterable($existingRule) && !is_callable($existingRule)) {
-                /**
-                 * At this point `$existingRule` contains only rules as it's neither a single rule nor a callable, see
-                 * {@see ObjectParser::getRules()} and {@see RulesProviderInterface::getRules()}.
-                 *
-                 * @var RawRulesList $existingRule
-                 */
-                $rules[$key] = [...$value, ...$existingRule];
-            } else {
-                $rules[$key] = [...$value, $existingRule];
-            }
+            $rules[$key] = is_iterable($rules[$key])
+                ? [...$value, ...$rules[$key]]
+                : [...$value, $rules[$key]];
         }
 
+        /** @phpstan-ignore return.type */
         return $rules;
     }
 

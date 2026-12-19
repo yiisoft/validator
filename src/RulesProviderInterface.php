@@ -12,9 +12,7 @@ namespace Yiisoft\Validator;
 interface RulesProviderInterface
 {
     /**
-     * @return iterable A set of validation rules.
-     *
-     * @return RawRulesMap
+     * @return RawRulesMap A set of validation rules.
      */
     public function getRules(): iterable;
 }

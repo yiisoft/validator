@@ -241,9 +241,7 @@ final class Nested implements
      * Gets visibility levels to use for parsed properties when validated value is an object providing rules / data.
      * Defaults to all visibility levels (public, protected and private)
      *
-     * @return int A number representing visibility levels.
-     *
-     * @return int-mask-of<ReflectionProperty::IS_*>
+     * @return int-mask-of<ReflectionProperty::IS_*> A number representing visibility levels.
      *
      * @see $validatedObjectPropertyVisibility
      */
@@ -324,8 +322,8 @@ final class Nested implements
 
         $rules = [];
         foreach ($this->rules as $attributeRulesIndex => $attributeRules) {
-            $rules[$attributeRulesIndex] = is_array($attributeRules)
-                ? PropagateOptionsHelper::propagate($this, $attributeRules)
+            $rules[$attributeRulesIndex] = is_iterable($attributeRules)
+                ? PropagateOptionsHelper::propagate($this, $attributeRules) // @phpstan-ignore argument.type
                 : PropagateOptionsHelper::propagateToRule($this, $attributeRules);
         }
 
@@ -423,7 +421,7 @@ final class Nested implements
             );
         }
 
-        $rules = self::ensureArrayHasRules($rules);
+        self::ensureArrayHasRules($rules);
 
         if ($this->handleEachShortcut) {
             $this->handleEachShortcut($rules);
@@ -491,8 +489,8 @@ final class Nested implements
             if ($key === null) {
                 $resultRules[] = $validationRules;
             } else {
-                $existingRules = $resultRules[$key] ?? null;
-                $resultRules[$key] = is_array($existingRules) ? [...$existingRules, $validationRules] : [$validationRules];
+                /** @phpstan-ignore offsetAccess.nonOffsetAccessible */
+                $resultRules[$key][] = $validationRules;
             }
         }
     }
@@ -501,28 +499,27 @@ final class Nested implements
      * Recursively checks that every item of source iterable is a valid rule instance ({@see RuleInterface}). As a
      * result, all iterables will be converted to arrays at the end, while single rules will be kept as is.
      *
-     * @param iterable<mixed> $rules Source iterable that will be checked and converted to array.
+     * @param iterable<mixed> $rules Source iterable that will be checked and converted to array (so it's passed by
+     * reference).
      *
-     * @return RawNestedRulesArray Checked rules as array - a single rule instance or a list of them for any nesting
-     * level.
+     * @phpstan-param-out RawNestedRulesArray $rules
      *
      * @throws InvalidArgumentException When iterable contains items that are not rules.
      */
-    private static function ensureArrayHasRules(iterable $rules): array
+    private static function ensureArrayHasRules(iterable &$rules): void
     {
         if ($rules instanceof Traversable) {
+            /** @phpstan-ignore paramOut.type */
             $rules = iterator_to_array($rules);
         }
 
-        $arrayRules = [];
-        foreach ($rules as $key => $rule) {
+        /** @phpstan-ignore paramOut.type */
+        foreach ($rules as &$rule) {
             if (is_callable($rule)) {
-                $arrayRules[$key] = new Callback($rule);
+                $rule = new Callback($rule);
             } elseif (is_iterable($rule)) {
-                $arrayRules[$key] = self::ensureArrayHasRules($rule);
-            } elseif ($rule instanceof RuleInterface) {
-                $arrayRules[$key] = $rule;
-            } else {
+                self::ensureArrayHasRules($rule);
+            } elseif (!$rule instanceof RuleInterface) {
                 $message = sprintf(
                     'Every rule must be an instance of %s or a callable, %s given.',
                     RuleInterface::class,
@@ -532,8 +529,6 @@ final class Nested implements
                 throw new InvalidArgumentException($message);
             }
         }
-
-        return $arrayRules;
     }
 
     /**

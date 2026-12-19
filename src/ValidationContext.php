@@ -138,10 +138,8 @@ final class ValidationContext
      *
      * @param mixed $data Data set to validate. If {@see RulesProviderInterface} instance provided and rules are
      * not specified explicitly, they are read from the {@see RulesProviderInterface::getRules()}.
-     * @param callable|iterable|object|string|null $rules Rules to apply. If specified, rules are not read from data set
+     * @param RawRules|null $rules Rules to apply. If specified, rules are not read from data set
      * even if it is an instance of {@see RulesProviderInterface}.
-     *
-     * @param RawRules|null $rules
      *
      * @throws RuntimeException If validator is not set in validation context.
      *

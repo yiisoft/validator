@@ -39,14 +39,12 @@ final class Error
      *
      * @link https://www.php.net/manual/en/book.intl.php
      *
-     * @param array $parameters  Parameters used for {@see $message} translation - a mapping between parameter
+     * @param array<string, scalar|null> $parameters Parameters used for {@see $message} translation - a mapping between parameter
      * names and values. Note that only scalar or `null` values are allowed.
      *
      * @link https://www.php.net/manual/ru/function.is-scalar.php
      *
-     * @param array<string, scalar|null> $parameters
-     *
-     * @param array $valuePath A sequence of keys determining where a value caused the validation error is located
+     * @param list<int|string> $valuePath A sequence of keys determining where a value caused the validation error is located
      * within a nested structure. Examples of different value paths:
      *
      * ```php
@@ -68,13 +66,10 @@ final class Error
      *
      * A value without nested structure won't have a path at all (it will be an empty array).
      *
-     * @param int $messageProcessing Message processing type:
+     * @param self::MESSAGE_* $messageProcessing Message processing type:
      *  - `Error::MESSAGE_NONE` - without post-processing;
      *  - `Error::MESSAGE_FORMAT` - format message;
      *  - `Error::MESSAGE_TRANSLATE` - translate message (translator do formatting also).
-     *
-     * @param list<int|string> $valuePath
-     * @param self::MESSAGE_* $messageProcessing
      */
     public function __construct(
         string|Stringable $message,
@@ -98,9 +93,7 @@ final class Error
     /**
      * A getter for {@see $parameters} property. Returns parameters used for {@see $message} translation.
      *
-     * @return array A mapping between parameter names and values.
-     *
-     * @return array<string, scalar|null>
+     * @return array<string, scalar|null> A mapping between parameter names and values.
      */
     public function getParameters(): array
     {
@@ -114,8 +107,7 @@ final class Error
      * @param string|null $escape Symbol that will be escaped with a backslash char (`\`) in path elements.
      * When it's null path is returned without escaping.
      *
-     * @return array A list of keys for nested structures or an empty array otherwise.
-     * @return list<int|string>
+     * @return list<int|string> A list of keys for nested structures or an empty array otherwise.
      */
     public function getValuePath(?string $escape = null): array
     {

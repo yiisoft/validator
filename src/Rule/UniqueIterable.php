@@ -62,15 +62,12 @@ final class UniqueIterable implements
      * You may use the following placeholders in the message:
      *
      *  - `{property}`: the translated label of the property being validated.
-     * @param bool|callable|null $skipOnEmpty Whether to skip this `Each` rule with all defined {@see $rules} if the
+     * @param SkipOnEmptyValue $skipOnEmpty Whether to skip this `Each` rule with all defined {@see $rules} if the
      * validated value is empty / not passed. See {@see SkipOnEmptyInterface}.
      * @param bool $skipOnError Whether to skip this `Each` rule with all defined {@see $rules} if any of the previous
      * rules gave an error. See {@see SkipOnErrorInterface}.
-     * @param Closure|null $when A callable to define a condition for applying this `Each` rule with all defined
+     * @param WhenType $when A callable to define a condition for applying this `Each` rule with all defined
      * {@see $rules}. See {@see WhenInterface}.
-     *
-     * @param SkipOnEmptyValue $skipOnEmpty
-     * @param WhenType $when
      */
     public function __construct(
         private string $incorrectInputMessage = '{Property} must be array or iterable.',

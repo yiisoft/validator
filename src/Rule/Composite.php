@@ -72,7 +72,6 @@ use Yiisoft\Validator\WhenInterface;
  * @phpstan-import-type WhenType from WhenInterface
  * @phpstan-import-type NormalizedRulesList from RulesNormalizer
  * @phpstan-import-type RawRulesList from ValidatorInterface
- *
  */
 #[Attribute(Attribute::TARGET_CLASS | Attribute::TARGET_PROPERTY | Attribute::IS_REPEATABLE)]
 class Composite implements

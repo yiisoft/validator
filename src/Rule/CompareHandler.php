@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Yiisoft\Validator\Rule;
 
 use DateTimeInterface;
-use InvalidArgumentException;
 use Stringable;
 use Yiisoft\Strings\StringHelper;
 use Yiisoft\Validator\Exception\UnexpectedRuleException;
@@ -181,9 +180,8 @@ final class CompareHandler implements RuleHandlerInterface
      * Checks whether a validated value equals to "target" value. For types other than {@see CompareType::ORIGINAL},
      * handles strict comparison before type casting and takes edge cases for float numbers into account.
      *
-     * @param string $type The type of the values being compared ({@see AbstractCompare::$type}).
-     *
-     * @param CompareType::ORIGINAL | CompareType::STRING | CompareType::NUMBER $type
+     * @param CompareType::ORIGINAL | CompareType::STRING | CompareType::NUMBER $type The type of the values being
+     * compared ({@see AbstractCompare::$type}).
      *
      * @param mixed $value The validated value.
      * @param mixed $targetValue "Target" value set in rule options.
@@ -230,9 +228,8 @@ final class CompareHandler implements RuleHandlerInterface
     /**
      * Normalizes compared value depending on selected {@see AbstractCompare::$type}.
      *
-     * @param string $type The type of the values being compared ({@see AbstractCompare::$type}).
-     *
-     * @param CompareType::ORIGINAL | CompareType::STRING | CompareType::NUMBER $type
+     * @param CompareType::ORIGINAL | CompareType::STRING | CompareType::NUMBER $type The type of the values being
+     * compared ({@see AbstractCompare::$type}).
      *
      * @param mixed $value One of the compared values. Both validated and target value can be used.
      *
@@ -251,26 +248,19 @@ final class CompareHandler implements RuleHandlerInterface
      * Normalizes number that might be stored in a different type to float number.
      *
      * @param mixed $number Raw number. Can be within an object implementing {@see Stringable} /
-     * {@see DateTimeInterface} or other primitive type, such as `int`, `float`, `string`. Any other value is rejected
-     * with {@see InvalidArgumentException}.
+     * {@see DateTimeInterface} or other primitive type, such as `int`, `float`, `string`.
      *
      * @return float Float number ready for comparison.
      */
     private function normalizeNumber(mixed $number): float
     {
-        if (!$this->isValueAllowedForTypeCasting($number)) {
-            throw new InvalidArgumentException(
-                'Only `null`, scalar, Stringable and DateTimeInterface values are allowed for normalization to a'
-                . ' number, "' . get_debug_type($number) . '" given.',
-            );
-        }
-
         if ($number instanceof Stringable) {
             $number = (string) $number;
         } elseif ($number instanceof DateTimeInterface) {
             $number = $number->format('U');
         }
 
+        /** @phpstan-ignore cast.double */
         return (float) $number;
     }
 
@@ -278,23 +268,17 @@ final class CompareHandler implements RuleHandlerInterface
      * Normalizes string that might be stored in a different type to simple string.
      *
      * @param mixed $string Raw string. Can be within an object implementing {@see DateTimeInterface} or other primitive
-     * type, such as `int`, `float`, `string`. Any other value is rejected with {@see InvalidArgumentException}.
+     * type, such as `int`, `float`, `string`.
      *
      * @return string String ready for comparison.
      */
     private function normalizeString(mixed $string): string
     {
-        if (!$this->isValueAllowedForTypeCasting($string)) {
-            throw new InvalidArgumentException(
-                'Only `null`, scalar, Stringable and DateTimeInterface values are allowed for normalization to a'
-                . ' string, "' . get_debug_type($string) . '" given.',
-            );
-        }
-
         if ($string instanceof DateTimeInterface) {
             $string = $string->format('U');
         }
 
+        /** @phpstan-ignore cast.string */
         return (string) $string;
     }
 }

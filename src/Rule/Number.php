@@ -61,14 +61,11 @@ final class Number extends AbstractNumber
      * - `{value}`: actual value.
      * @param string $pattern The regular expression for matching numbers. It defaults to a pattern that matches
      * floating numbers with optional exponential part (e.g. -1.23e-10).
-     * @param bool|callable|null $skipOnEmpty Whether to skip this rule if the value validated is empty. See
+     * @param SkipOnEmptyValue $skipOnEmpty Whether to skip this rule if the value validated is empty. See
      * {@see SkipOnEmptyInterface}.
      * @param bool $skipOnError Whether to skip this rule if any of the previous rules gave an error. See
      * {@see SkipOnErrorInterface}.
-     * @param Closure|null $when A callable to define a condition for applying the rule. See {@see WhenInterface}.
-     *
-     * @param SkipOnEmptyValue $skipOnEmpty
-     * @param WhenType $when
+     * @param WhenType $when A callable to define a condition for applying the rule. See {@see WhenInterface}.
      */
     public function __construct(
         float|int|null $min = null,

@@ -2,7 +2,7 @@
 
 ## 2.6.3 under development
 
-- Chg #831: Replace Psalm with PHPStan (@dyaskur)
+- Chg #831: Replace Psalm with PHPStan (@dyaskur, @vjik)
 
 ## 2.6.2 November 23, 2026
 

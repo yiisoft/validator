@@ -185,13 +185,7 @@ abstract class BaseDateHandler implements RuleHandlerInterface
         return is_int($timestamp) ? $this->makeDateTimeFromTimestamp($timestamp, $timeZone) : null;
     }
 
-    /**
-     * Formats a date for using it in an error message.
-     *
-     * @return string|false Formatted date or `false` when formatting failed, as returned by
-     * {@see IntlDateFormatter::format()}.
-     */
-    private function formatDate(DateTimeInterface $date, Date|DateTime|Time $rule, ?DateTimeZone $timeZone): string|false
+    private function formatDate(DateTimeInterface $date, Date|DateTime|Time $rule, ?DateTimeZone $timeZone): string
     {
         $formatterDateType = $this->getMessageDateTypeFromRule($rule)
             ?? $this->messageDateType
@@ -213,6 +207,7 @@ abstract class BaseDateHandler implements RuleHandlerInterface
             $timeZone,
         );
 
+        /** @phpstan-ignore return.type */
         return $formatter->format($date);
     }
 

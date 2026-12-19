@@ -27,7 +27,6 @@ use function sprintf;
  * Note that when using {@see Validator}, normalization is performed automatically.
  *
  * @phpstan-import-type RawRules from ValidatorInterface
- * @phpstan-import-type RawRulesMap from ValidatorInterface
  *
  * @phpstan-type NormalizedRulesList = iterable<int, RuleInterface>
  * @phpstan-type NormalizedRulesMap = array<int|string, NormalizedRulesList>
@@ -145,19 +144,13 @@ final class RulesNormalizer
      *
      * @throws ReflectionException When parsing rules from PHP attributes failed.
      *
-     * @return RawRulesMap An iterable with rules for further individual rules' normalization.
+     * @return iterable<mixed> An iterable with rules for further individual rules' normalization.
      */
     private static function prepareRulesIterable(
         callable|iterable|object|string|null $rules,
         mixed $data,
     ): iterable {
-        if (is_iterable($rules) && !is_callable($rules)) {
-            /**
-             * According to `$rules` documentation any iterable is a rules' map. Callables are excluded here as they are
-             * handled separately below.
-             *
-             * @var RawRulesMap $rules
-             */
+        if (is_iterable($rules)) {
             return $rules;
         }
 

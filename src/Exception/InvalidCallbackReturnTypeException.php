@@ -51,11 +51,13 @@ final class InvalidCallbackReturnTypeException extends Exception implements Frie
     }
 
     /**
-     * @return string Suggestion on how to fix the exception.
+     * @return string|null Suggestion on how to fix the exception.
+     *
+     * @phpstan-ignore return.unusedType
      */
-    public function getSolution(): string
+    public function getSolution(): ?string
     {
-        $solution = <<<SOLUTION
+        return <<<SOLUTION
 The callback must return an instance of `\Yiisoft\Validator\Result`. An example of a valid callback:
 
 ```php
@@ -73,7 +75,5 @@ static function (mixed \$value): Result
 }
 ```
 SOLUTION;
-
-        return $solution;
     }
 }

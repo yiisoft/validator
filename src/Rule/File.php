@@ -66,10 +66,10 @@ final class File implements DumpedRuleInterface, SkipOnErrorInterface, WhenInter
     private readonly ?array $mimeTypes;
 
     /**
-     * @param array|string|null $extensions Allowed file extensions without a leading dot. Values are case-insensitive
+     * @param list<string>|string|null $extensions Allowed file extensions without a leading dot. Values are case-insensitive
      * and may be provided either as an array or as a comma / space separated string. Files without extension will not
      * pass validation if it is configured.
-     * @param array|string|null $mimeTypes Allowed MIME types. Values are case-insensitive and may be provided either
+     * @param list<string>|string|null $mimeTypes Allowed MIME types. Values are case-insensitive and may be provided either
      * as an array or as a comma / space separated string. Wildcards like `image/*` are supported. For in-memory
      * stream uploads without a real file path, MIME validation fails unless {@see $trustClientMediaType} is enabled.
      * If `mime_content_type()` is unavailable, MIME checks for filesystem-backed files will fail validation.
@@ -155,9 +155,6 @@ final class File implements DumpedRuleInterface, SkipOnErrorInterface, WhenInter
      * @param bool $skipOnError Whether to skip this rule if any of the previous rules gave an error.
      * See {@see SkipOnErrorInterface}.
      * @param WhenType $when A callable to define a condition for applying the rule. See {@see WhenInterface}.
-     *
-     * @param list<string>|string|null $extensions
-     * @param list<string>|string|null $mimeTypes
      */
     public function __construct(
         array|string|null $extensions = null,
@@ -451,7 +448,6 @@ final class File implements DumpedRuleInterface, SkipOnErrorInterface, WhenInter
     /**
      * @param list<string>|string|null $value
      *
-     * @return string[]|null
      * @return list<string>|null
      */
     private function normalizeList(array|string|null $value): ?array
