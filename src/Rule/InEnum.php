@@ -102,7 +102,7 @@ final class InEnum implements DumpedRuleInterface, SkipOnErrorInterface, WhenInt
         }
 
         /**
-         * @var array<array-key, mixed> $cases
+         * @var mixed[] $cases
          */
         $cases = $this->class::cases();
 

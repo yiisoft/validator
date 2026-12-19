@@ -131,7 +131,7 @@ final class StopOnError implements
     /**
      * Dumps defined {@see $rules} to array.
      *
-     * @return array<int|string, array<int|string, mixed>> The array of rules with their options.
+     * @return mixed[][] The array of rules with their options.
      */
     private function dumpRulesAsArray(): array
     {

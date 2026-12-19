@@ -64,8 +64,7 @@ final class RulesDumper
      *
      * @param iterable<int|string, RuleInterface|iterable<mixed>> $rules Arrays of rule objects indexed by properties.
      *
-     * @return array<int|string, array<int|string, mixed>> Array of rule names and corresponding settings indexed
-     * by properties.
+     * @return mixed[][] Array of rule names and corresponding settings indexed by properties.
      */
     public static function asArray(iterable $rules): array
     {
@@ -77,8 +76,7 @@ final class RulesDumper
      *
      * @param iterable<mixed> $rules Arrays of rule objects indexed by properties.
      *
-     * @return array<int|string, array<int|string, mixed>> Array of rule names and corresponding settings indexed
-     * by properties.
+     * @return mixed[][] Array of rule names and corresponding settings indexed by properties.
      */
     private static function fetchOptions(iterable $rules): array
     {

@@ -170,7 +170,7 @@ class Composite implements
     /**
      * Dumps grouped {@see $rules} to array.
      *
-     * @return array<int|string, array<int|string, mixed>> The array of rules with their options.
+     * @return mixed[][] The array of rules with their options.
      */
     final protected function dumpRulesAsArray(): array
     {

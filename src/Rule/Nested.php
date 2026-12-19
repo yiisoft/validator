@@ -130,7 +130,7 @@ final class Nested implements
     private ?array $rules;
 
     /**
-     * @param iterable<int|string, mixed>|object|class-string|null $rules Rules for validating nested structure. The
+     * @param iterable<mixed>|object|class-string|null $rules Rules for validating nested structure. The
      * following types are supported:
      *
      * - Array or object implementing {@see Traversable} interface containing rules. Either iterables containing
@@ -396,7 +396,7 @@ final class Nested implements
      * Prepares raw rules passed in the constructor for usage in handler. As a result, {@see $rules} property will
      * contain ready to use rules.
      *
-     * @param iterable<int|string, mixed>|object|class-string|null $source Raw rules passed in the constructor.
+     * @param iterable<mixed>|object|class-string|null $source Raw rules passed in the constructor.
      *
      * @throws InvalidArgumentException When rules' source has wrong type.
      * @throws InvalidArgumentException When source contains items that are not rules.
