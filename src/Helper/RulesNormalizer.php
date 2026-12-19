@@ -106,7 +106,7 @@ final class RulesNormalizer
      * - Wrapping a callable with {@see Callback} rule.
      * - Verifying that it's a valid rule instance.
      *
-     * @param callable|iterable<int, callable|RuleInterface>|RuleInterface $rules A set of rules or a single rule for
+     * @param callable|iterable<mixed>|RuleInterface $rules A set of rules or a single rule for
      * normalization.
      *
      * @throws InvalidArgumentException When at least one of the rules is neither a callable nor a {@see RuleInterface}
