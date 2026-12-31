@@ -1443,7 +1443,7 @@ final class NestedTest extends RuleTestCase
     public function testInitWithNotARule(): void
     {
         $this->expectException(InvalidArgumentException::class);
-        $message = 'Every rule must be an instance of Yiisoft\Validator\RuleInterface or a callable, string given.';
+        $message = 'Every rule must be an instance of ' . RuleInterface::class . ' or a callable, string given.';
         $this->expectExceptionMessage($message);
         new Nested([
             'data' => new Nested([
