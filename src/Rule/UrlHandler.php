@@ -102,7 +102,7 @@ final class UrlHandler implements RuleHandlerInterface
          */
         return preg_replace_callback(
             '/:\/\/([^\/]+)/',
-            fn($matches) => '://' . $this->idnToAscii($matches[1]),
+            fn($matches): string => '://' . $this->idnToAscii($matches[1]),
             $value,
         );
     }

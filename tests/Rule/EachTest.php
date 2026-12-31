@@ -199,10 +199,10 @@ final class EachTest extends RuleTestCase
                 [
                     'items' => [
                         new Each([
-                            new Callback(callback: static fn() => new Result()),
+                            new Callback(callback: static fn(): Result => new Result()),
                         ]),
                         new Each([
-                            new Callback(callback: static fn() => new Result()),
+                            new Callback(callback: static fn(): Result => new Result()),
                         ]),
                     ],
                 ],

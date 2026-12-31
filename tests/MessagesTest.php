@@ -82,7 +82,7 @@ final class MessagesTest extends TestCase
 
         $result = $validator->validate(
             'hello',
-            [static fn() => (new Result())->addErrorWithoutPostProcessing('Value is invalid.')],
+            [static fn(): Result => (new Result())->addErrorWithoutPostProcessing('Value is invalid.')],
         );
 
         $this->assertSame(
@@ -118,7 +118,7 @@ final class MessagesTest extends TestCase
 
         $result = $validator->validate(
             'hello',
-            [static fn() => (new Result())->addErrorWithFormatOnly('Value is invalid.', ['a' => 3])],
+            [static fn(): Result => (new Result())->addErrorWithFormatOnly('Value is invalid.', ['a' => 3])],
         );
 
         $this->assertSame(

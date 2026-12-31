@@ -85,7 +85,7 @@ final class RulesNormalizerTest extends TestCase
             ],
             [
                 [Callback::class],
-                static fn() => new Result(),
+                static fn(): Result => new Result(),
             ],
             [
                 [Number::class],
@@ -93,7 +93,7 @@ final class RulesNormalizerTest extends TestCase
             ],
             [
                 [Number::class, Callback::class],
-                [new Number(), static fn() => new Result()],
+                [new Number(), static fn(): Result => new Result()],
             ],
         ];
     }
