@@ -429,7 +429,7 @@ final class EachTest extends RuleTestCase
         $rules = [
             new Each(
                 new Callback(
-                    function (mixed $value, object $rule, ValidationContext $context) use (&$indexes) {
+                    function (mixed $value, object $rule, ValidationContext $context) use (&$indexes): Result {
                         $indexes[] = $context->getParameter(Each::PARAMETER_EACH_KEY);
                         return new Result();
                     },
@@ -447,7 +447,7 @@ final class EachTest extends RuleTestCase
     {
         $indexes = [];
         $callback = new Callback(
-            function (mixed $value, object $rule, ValidationContext $context) use (&$indexes) {
+            function (mixed $value, object $rule, ValidationContext $context) use (&$indexes): Result {
                 $indexes[] = $context->getParameter(Each::PARAMETER_EACH_KEY);
                 return new Result();
             },

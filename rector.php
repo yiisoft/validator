@@ -8,6 +8,7 @@ use Rector\Php74\Rector\Closure\ClosureToArrowFunctionRector;
 use Rector\Php80\Rector\Class_\ClassPropertyAssignToConstructorPromotionRector;
 use Rector\PHPUnit\AnnotationsToAttributes\Rector\ClassMethod\DataProviderAnnotationToAttributeRector;
 use Rector\PHPUnit\PHPUnit100\Rector\Class_\StaticDataProviderClassMethodRector;
+use Rector\TypeDeclaration\Rector\Closure\ClosureReturnTypeRector;
 
 return RectorConfig::configure()
     ->withPaths([
@@ -19,6 +20,7 @@ return RectorConfig::configure()
         InlineConstructorDefaultToPropertyRector::class,
         StaticDataProviderClassMethodRector::class,
         DataProviderAnnotationToAttributeRector::class,
+        ClosureReturnTypeRector::class,
     ])
     ->withSkip([
         ClosureToArrowFunctionRector::class,

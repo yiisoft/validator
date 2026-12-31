@@ -1281,7 +1281,7 @@ class ValidatorTest extends TestCase
         };
 
         $rules = [
-            static function ($value, $rule, ValidationContext $context) {
+            static function ($value, $rule, ValidationContext $context): Result {
                 $context->setParameter('forceSuccess', true);
                 return (new Result())->addError('fail');
             },
