@@ -13,9 +13,6 @@ use Yiisoft\Yii\Debug\Tests\Shared\AbstractCollectorTestCase;
 
 final class ValidatorInterfaceProxyTest extends AbstractCollectorTestCase
 {
-    /**
-     * @param CollectorInterface|ValidatorCollector $collector
-     */
     protected function collectTestData(CollectorInterface|ValidatorCollector $collector): void
     {
         $collector->collect(1, (new Result())->addError('Too low', ['arg1' => 'v1']), [new Number(min: 7)]);
