@@ -2,7 +2,7 @@
 
 ## 2.6.4 under development
 
-- no changes in this release.
+- Enh #835: Add return types to closures and arrow functions (@TomasVotruba)
 
 ## 2.6.3 December 19, 2026
 
