@@ -10,6 +10,7 @@ use PHPUnit\Framework\TestCase;
 use Yiisoft\Validator\Helper\RulesDumper;
 use Yiisoft\Validator\Rule\BooleanValue;
 use Yiisoft\Validator\Rule\Integer;
+use Yiisoft\Validator\RuleInterface;
 use Yiisoft\Validator\Tests\Support\Data\IteratorWithBooleanKey;
 use Yiisoft\Validator\Tests\Support\Rule\RuleWithoutOptions;
 use Yiisoft\Validator\Tests\Support\Rule\StubRule\StubDumpedRule;
@@ -86,7 +87,7 @@ final class RulesDumperTest extends TestCase
     {
         $this->expectException(InvalidArgumentException::class);
 
-        $message = 'Every rule must implement "Yiisoft\Validator\RuleInterface". Type "string" given.';
+        $message = 'Every rule must implement "' . RuleInterface::class . '". Type "string" given.';
         $this->expectExceptionMessage($message);
 
         RulesDumper::asArray(['not a rule']);

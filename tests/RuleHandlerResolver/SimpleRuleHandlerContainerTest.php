@@ -17,7 +17,7 @@ final class SimpleRuleHandlerContainerTest extends TestCase
     public function testInvalidInstance(): void
     {
         $this->expectException(RuleHandlerInterfaceNotImplementedException::class);
-        $this->expectExceptionMessage('Expected instance of "Yiisoft\Validator\RuleHandlerInterface". Got "int".');
+        $this->expectExceptionMessage('Expected instance of "' . RuleHandlerInterface::class . '". Got "int".');
         new SimpleRuleHandlerContainer(['my-rule' => 72]);
     }
 

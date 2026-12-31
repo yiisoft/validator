@@ -15,7 +15,7 @@ final class UnexpectedRuleExceptionTest extends TestCase
     {
         $exception = new UnexpectedRuleException(Number::class, new stdClass());
 
-        $this->assertSame('Expected "Yiisoft\Validator\Rule\Number", but "stdClass" given.', $exception->getMessage());
+        $this->assertSame('Expected "' . Number::class . '", but "stdClass" given.', $exception->getMessage());
         $this->assertSame(0, $exception->getCode());
         $this->assertNull($exception->getPrevious());
     }
