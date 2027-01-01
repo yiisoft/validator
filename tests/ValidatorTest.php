@@ -27,6 +27,7 @@ use Yiisoft\Validator\Rule\In;
 use Yiisoft\Validator\Rule\Integer;
 use Yiisoft\Validator\Rule\Length;
 use Yiisoft\Validator\Rule\Number;
+use Yiisoft\Validator\Rule\Regex;
 use Yiisoft\Validator\Rule\Required;
 use Yiisoft\Validator\Rule\TrueValue;
 use Yiisoft\Validator\RuleInterface;
@@ -1379,6 +1380,30 @@ class ValidatorTest extends TestCase
 
         $result = $validator->validate($data, $rules);
         $this->assertSame(['number' => ['3-few']], $result->getErrorMessagesIndexedByPath());
+    }
+
+    public static function dataInvalidUtf8Value(): array
+    {
+        return [
+            'default message' => [
+                new Regex(pattern: '/^abc$/u'),
+                'Field is invalid.',
+            ],
+            'message with value placeholder' => [
+                new Regex(pattern: '/^abc$/u', message: '{Property} is invalid: {value}.'),
+                "Field is invalid: \u{FFFD}.",
+            ],
+        ];
+    }
+
+    #[DataProvider('dataInvalidUtf8Value')]
+    public function testInvalidUtf8Value(Regex $rule, string $expectedMessage): void
+    {
+        $validator = new Validator();
+
+        $result = $validator->validate(['field' => "\x80"], ['field' => $rule]);
+
+        $this->assertSame(['field' => [$expectedMessage]], $result->getErrorMessagesIndexedByProperty());
     }
 
     public static function dataSimpleForm(): array
