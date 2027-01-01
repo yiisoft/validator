@@ -1281,7 +1281,7 @@ class ValidatorTest extends TestCase
         };
 
         $rules = [
-            static function ($value, $rule, ValidationContext $context) {
+            static function ($value, $rule, ValidationContext $context): Result {
                 $context->setParameter('forceSuccess', true);
                 return (new Result())->addError('fail');
             },
@@ -1306,7 +1306,7 @@ class ValidatorTest extends TestCase
         $validator = new Validator();
 
         $this->expectException(InvalidArgumentException::class);
-        $message = 'Rule must be either an instance of Yiisoft\Validator\RuleInterface or a callable, int given.';
+        $message = 'Rule must be either an instance of ' . RuleInterface::class . ' or a callable, int given.';
         $this->expectExceptionMessage($message);
         $validator->validate([], [new BooleanValue(), 1]);
     }

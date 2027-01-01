@@ -41,7 +41,7 @@ final class RequiredTest extends RuleTestCase
     {
         return [
             'skip on null' => [new WhenNull(), WhenNull::class],
-            'closure' => [static fn() => false, Closure::class],
+            'closure' => [static fn(): bool => false, Closure::class],
         ];
     }
 

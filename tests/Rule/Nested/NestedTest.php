@@ -884,7 +884,7 @@ final class NestedTest extends RuleTestCase
         $result = (new Validator())->validate($data, $rules);
 
         $errorsData = array_map(
-            static fn(Error $error) => [
+            static fn(Error $error): array => [
                 $error->getMessage(),
                 $error->getValuePath(),
             ],
@@ -1429,7 +1429,7 @@ final class NestedTest extends RuleTestCase
         $result = (new Validator())->validate($data, $rules);
 
         $errorsData = array_map(
-            static fn(Error $error) => [
+            static fn(Error $error): array => [
                 $error->getMessage(),
                 $error->getValuePath(),
             ],
@@ -1443,7 +1443,7 @@ final class NestedTest extends RuleTestCase
     public function testInitWithNotARule(): void
     {
         $this->expectException(InvalidArgumentException::class);
-        $message = 'Every rule must be an instance of Yiisoft\Validator\RuleInterface or a callable, string given.';
+        $message = 'Every rule must be an instance of ' . RuleInterface::class . ' or a callable, string given.';
         $this->expectExceptionMessage($message);
         new Nested([
             'data' => new Nested([
@@ -1503,7 +1503,7 @@ final class NestedTest extends RuleTestCase
     public function testUseCallableRules()
     {
         $rules = new Nested([
-            'tag' => static fn() => (new Result())->addError('Too short.'),
+            'tag' => static fn(): Result => (new Result())->addError('Too short.'),
         ]);
         $data = ['tag' => 'value'];
 
@@ -1661,7 +1661,6 @@ final class NestedTest extends RuleTestCase
 
         $result = (new Validator())->validate($data, $rules);
         $this->assertTrue($result->isValid());
-
 
         $data = [
             'service' => 'service',

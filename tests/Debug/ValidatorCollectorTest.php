@@ -12,9 +12,6 @@ use Yiisoft\Yii\Debug\Tests\Shared\AbstractCollectorTestCase;
 
 final class ValidatorCollectorTest extends AbstractCollectorTestCase
 {
-    /**
-     * @param CollectorInterface|ValidatorCollector $collector
-     */
     protected function collectTestData(CollectorInterface|ValidatorCollector $collector): void
     {
         $ruleNumber = new Number(min: 200);

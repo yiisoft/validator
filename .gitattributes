@@ -35,6 +35,7 @@
 /phpunit-without-intl.xml       export-ignore
 /phpstan.neon                  export-ignore
 /rector.php                     export-ignore
+/runtime                        export-ignore
 /tests                          export-ignore
 /docs                           export-ignore
 

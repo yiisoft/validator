@@ -50,8 +50,8 @@ abstract class RuleTestCase extends TestCase
     private function getErrorMessages(Result $result): array
     {
         return array_map(
-            static fn(array $errors) => array_map(
-                static fn(string $error) => str_replace(' ', ' ', $error),
+            static fn(array $errors): array => array_map(
+                static fn(string $error): string => str_replace(' ', ' ', $error),
                 $errors,
             ),
             $result->getErrorMessagesIndexedByPath(),

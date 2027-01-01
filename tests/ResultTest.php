@@ -240,9 +240,9 @@ class ResultTest extends TestCase
                 ],
             ],
             [
-                'user.age' => static fn() => (new Result())->addError('Too young.'),
+                'user.age' => static fn(): Result => (new Result())->addError('Too young.'),
                 'meta' => new Nested([
-                    'tag' => new Callback(static fn() => (new Result())->addError('Too short.')),
+                    'tag' => new Callback(static fn(): Result => (new Result())->addError('Too short.')),
                 ]),
             ],
         );

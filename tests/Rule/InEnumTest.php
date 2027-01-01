@@ -95,7 +95,6 @@ final class InEnumTest extends RuleTestCase
             ['DRAFT', [new InEnum(BackedEnumStatus::class, useNames: true)]],
             ['PUBLISHED', [new InEnum(BackedEnumStatus::class, useNames: true)]],
 
-
             ['draft', [new InEnum(BackedEnumStatus::class)]],
             ['published', [new InEnum(BackedEnumStatus::class)]],
 

@@ -39,15 +39,16 @@
     },
     "require-dev": {
         "bamarni/composer-bin-plugin": "^1.8.3",
-        "friendsofphp/php-cs-fixer": "^3.91",
+        "friendsofphp/php-cs-fixer": "^3.95",
         "guzzlehttp/psr7": "^2.13",
         "jetbrains/phpstorm-attributes": "^1.2",
         "phpbench/phpbench": "^1.4.1",
         "phpstan/phpstan": "^2.4",
         "phpunit/phpunit": "^10.5.46",
-        "rector/rector": "^2.6.6",
+        "rector/rector": "^2.9.8",
         "shipmonk/composer-dependency-analyser": "^1.8",
         "spatie/phpunit-watcher": "^1.24",
+        "yiisoft/code-style": "^1.2",
         "yiisoft/di": "^1.3",
         "yiisoft/test-support": "^3.0.2",
         "yiisoft/translator-message-php": "^1.1.1",
@@ -96,7 +97,7 @@
         "dry-run": "vendor/bin/rector process --dry-run",
         "infection": "vendor/bin/infection",
         "phpstan": "phpstan",
-        "rector": "vendor/bin/rector process",
+        "rector": "rector",
         "test": "phpunit --testdox --no-interaction",
         "test-watch": "phpunit-watcher watch"
     }

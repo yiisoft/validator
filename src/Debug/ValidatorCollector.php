@@ -42,7 +42,6 @@ final class ValidatorCollector implements SummaryCollectorInterface
             $rules = iterator_to_array($rules);
         }
 
-
         $this->validations[] = [
             'value' => $value,
             'rules' => $rules,

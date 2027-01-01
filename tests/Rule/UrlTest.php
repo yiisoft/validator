@@ -176,7 +176,6 @@ final class UrlTest extends RuleTestCase
             ['http://example.com:123456/test', [new Url()], $errors],
             ['http://äüö?=!"§$%&/()=}][{³²€.edu', [new Url()], $errors],
 
-
             ['htp://yiiframework.com', [new Url(validSchemes: ['http', 'https', 'ftp', 'ftps'])], $errors],
             // Relative URLs are not supported
             ['//yiiframework.com', [new Url(validSchemes: ['http', 'https', 'ftp', 'ftps'])], $errors],
