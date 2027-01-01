@@ -2,7 +2,8 @@
 
 ## 2.6.4 under development
 
-- no changes in this release.
+- Enh #820: Add `multibyte` parameter to `WhenEmpty` empty condition for trimming Unicode whitespace characters
+  along with ASCII ones (@plux96)
 
 ## 2.6.3 December 19, 2026
 

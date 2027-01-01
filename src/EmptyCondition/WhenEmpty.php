@@ -5,6 +5,8 @@ declare(strict_types=1);
 namespace Yiisoft\Validator\EmptyCondition;
 
 use function is_string;
+use function preg_replace;
+use function trim;
 
 /**
  * Empty condition is a callable returning `true` if a value must be considered empty.
@@ -28,12 +30,24 @@ use function is_string;
  */
 final class WhenEmpty
 {
+    /**
+     * Characters stripped by `mb_trim()` by default.
+     */
+    private const MULTIBYTE_WHITESPACE = '\x00\t\n\x0B\f\r \x{85}\x{A0}\x{1680}\x{180E}\x{2000}-\x{200A}\x{2028}'
+        . '\x{2029}\x{202F}\x{205F}\x{3000}';
+
     public function __construct(
         /*
          * @var bool Whether to trim string (both from the start and from the end) before checking. Defaults to `false`
          * meaning no trimming is done.
          */
         private readonly bool $trimString = false,
+        /*
+         * @var bool Whether to use multibyte-aware trimming when `$trimString` is enabled. In this mode, Unicode
+         * whitespace characters, such as `U+00A0` (no-break space) or `U+3000` (ideographic space), are stripped as
+         * well. The set of characters is the same as the default one of `mb_trim()`. Defaults to `false`.
+         */
+        private readonly bool $multibyte = false,
     ) {}
 
     /**
@@ -50,7 +64,7 @@ final class WhenEmpty
 
         if (is_string($value)) {
             if ($this->trimString) {
-                $value = trim($value);
+                $value = $this->multibyte ? $this->multibyteTrim($value) : trim($value);
             }
 
             return $value === '';
@@ -65,5 +79,16 @@ final class WhenEmpty
         }
 
         return false;
+    }
+
+    /**
+     * Polyfill-free equivalent of `mb_trim($value)` for UTF-8, as `mb_trim()` is available since PHP 8.4 only.
+     * An invalid UTF-8 string is trimmed with {@see trim()}.
+     */
+    private function multibyteTrim(string $value): string
+    {
+        $characters = self::MULTIBYTE_WHITESPACE;
+
+        return preg_replace("/^[$characters]+|[$characters]+$/uD", '', $value) ?? trim($value);
     }
 }
