@@ -147,7 +147,7 @@ final class CompositeTest extends RuleTestCase
             ],
             'callable' => [
                 new Composite([
-                    static fn() => (new Result())->addError('Bad value.'),
+                    static fn(): Result => (new Result())->addError('Bad value.'),
                 ]),
                 [
                     'skipOnEmpty' => false,
@@ -216,7 +216,7 @@ final class CompositeTest extends RuleTestCase
                             new Number(max: 13),
                             new Number(max: 14),
                         ],
-                        when: fn() => false,
+                        when: fn(): bool => false,
                     ),
                 ],
             ],
@@ -254,8 +254,8 @@ final class CompositeTest extends RuleTestCase
                 20,
                 [
                     new Composite([
-                        static fn() => (new Result())->addError('Bad value.'),
-                        static fn() => (new Result())->addError('Very bad value.'),
+                        static fn(): Result => (new Result())->addError('Bad value.'),
+                        static fn(): Result => (new Result())->addError('Very bad value.'),
                     ]),
                 ],
                 [
@@ -270,7 +270,7 @@ final class CompositeTest extends RuleTestCase
                 [
                     new Composite(
                         [new Number(max: 13), new Number(min: 21)],
-                        when: fn() => true,
+                        when: fn(): bool => true,
                     ),
                 ],
                 [
@@ -310,7 +310,7 @@ final class CompositeTest extends RuleTestCase
                 [
                     new Composite(
                         [new Number(max: 13, greaterThanMaxMessage: 'Custom error')],
-                        when: fn() => true,
+                        when: fn(): bool => true,
                     ),
                 ],
                 ['' => ['Custom error']],

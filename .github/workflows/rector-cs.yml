@@ -20,7 +20,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  rector:
+  rector-cs:
     uses: yiisoft/actions/.github/workflows/rector-cs.yml@master
     permissions:
       contents: write # Required by the reusable workflow to push Rector and PHP CS Fixer changes.

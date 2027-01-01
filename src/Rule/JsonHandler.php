@@ -38,7 +38,6 @@ final class JsonHandler implements RuleHandlerInterface
             ]);
         }
 
-
         if (!$this->isValidJson($value)) {
             return $result->addError($rule->getMessage(), [
                 'property' => $context->getTranslatedProperty(),
