@@ -2,7 +2,7 @@
 
 ## 2.6.4 under development
 
-- no changes in this release.
+- Bug #823: Restore parent `Each` key in validation context on early returns in `EachHandler` (@abu-tahir-0)
 
 ## 2.6.3 December 19, 2026
 
